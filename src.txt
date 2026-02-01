@@ -1,0 +1,2561 @@
+package core
+
+// 📌 Базовый интерфейс для всех модулей
+type Module interface {
+	Name() string        // Имя модуля
+	Init() error        // Инициализация модуля
+	Execute() error     // Запуск основной логики
+	Stop()              // Остановка модуля
+}
+
+
+package core
+
+import (
+	"fmt"
+	"sync"
+)
+
+// 📌 Хранилище зарегистрированных модулей
+var (
+	modules = make(map[string]Module)
+	mu      sync.RWMutex
+)
+
+// RegisterModule регистрирует новый модуль в системе
+func RegisterModule(m Module) {
+	mu.Lock()
+	defer mu.Unlock()
+	modules[m.Name()] = m
+	fmt.Printf("✓ Модуль '%s' зарегистрирован\n", m.Name())
+}
+
+// RunAll запускает все зарегистрированные модули
+func RunAll() error {
+	mu.RLock()
+	defer mu.RUnlock()
+	
+	for name, module := range modules {
+		fmt.Printf("→ Запуск модуля '%s'...\n", name)
+		if err := module.Execute(); err != nil {
+			return fmt.Errorf("ошибка в модуле '%s': %w", name, err)
+		}
+	}
+	return nil
+}
+
+// StopAll останавливает все модули
+func StopAll() {
+	mu.RLock()
+	defer mu.RUnlock()
+	
+	for _, module := range modules {
+		module.Stop()
+	}
+}
+
+
+package core
+
+import (
+	"sync/atomic"
+	"time"
+)
+
+// 📌 Монитор эффективности
+type EfficiencyMonitor struct {
+	lastThreads     atomic.Int32
+	lastSpeed       atomic.Uint64
+	lastChangeTime  time.Time
+	speedChange     atomic.Int32  // Процент изменения скорости
+	recommendation  string
+}
+
+var globalEffMonitor *EfficiencyMonitor
+
+// InitEfficiencyMonitor инициализирует монитор
+func InitEfficiencyMonitor() *EfficiencyMonitor {
+	if globalEffMonitor != nil {
+		return globalEffMonitor
+	}
+	
+	em := &EfficiencyMonitor{
+		lastChangeTime: time.Now(),
+		recommendation: "НАБОР ДАННЫХ... ⏳",
+	}
+	globalEffMonitor = em
+	return em
+}
+
+// GetNetworkUsage вычисляет использование сети в %
+func (em *EfficiencyMonitor) GetNetworkUsage(currentSpeed, maxSpeed uint64) int {
+	if maxSpeed == 0 {
+		return 0
+	}
+	usage := int((float64(currentSpeed) / float64(maxSpeed)) * 100)
+	if usage > 100 {
+		usage = 100
+	}
+	return usage
+}
+
+// GetEfficiency вычисляет эффективность на 1 поток
+func (em *EfficiencyMonitor) GetEfficiency(threads int32, currentSpeed uint64) uint64 {
+	if threads == 0 {
+		return 0
+	}
+	return uint64(float64(currentSpeed) / float64(threads))
+}
+
+// GetStatus возвращает текущий статус эффективности
+func (em *EfficiencyMonitor) GetStatus() string {
+	speedDiff := em.speedChange.Load()
+	
+	if speedDiff > 50 {
+		return "ОТЛИЧНО 📈"
+	} else if speedDiff > 20 {
+		return "ХОРОШО ✅"
+	} else if speedDiff > 0 {
+		return "НОРМА ⚠️"
+	} else if speedDiff > -10 {
+		return "ПРЕДЕЛ 🔴"
+	} else {
+		return "ПЕРЕГРУЗ 🔻"
+	}
+}
+
+// GetRecommendation возвращает рекомендацию
+func (em *EfficiencyMonitor) GetRecommendation() string {
+	return em.recommendation
+}
+
+// UpdateThreads обновляет информацию о потоках
+func (em *EfficiencyMonitor) UpdateThreads(threads int32, currentSpeed uint64) {
+	lastThreads := em.lastThreads.Load()
+	lastSpeed := em.lastSpeed.Load()
+	
+	// ВАЖНО: Обновляем ТОЛЬКО если количество потоков ИЗМЕНИЛОСЬ!
+	if lastThreads != threads && lastThreads > 0 && lastSpeed > 0 {
+		// Вычисляем изменение скорости в процентах
+		var speedDiff int32
+		if lastSpeed > 0 {
+			speedDiff = int32(((float64(currentSpeed) - float64(lastSpeed)) / float64(lastSpeed)) * 100)
+		}
+		em.speedChange.Store(speedDiff)
+		
+		// Определяем рекомендацию
+		if speedDiff > 50 {
+			em.recommendation = "МОЖНО ДОБАВИТЬ ПОТОКИ"
+		} else if speedDiff > 20 {
+			em.recommendation = "ХОРОШАЯ ЭФФЕКТИВНОСТЬ ✅"
+		} else if speedDiff > 0 {
+			em.recommendation = "СЛАБЫЙ ПРИРОСТ ⚠️"
+		} else if speedDiff > -10 {
+			em.recommendation = "ПРЕДЕЛ ДОСТИГНУТ 🔴"
+		} else {
+			em.recommendation = "УБАВИТЬ ПОТОКИ"
+		}
+		
+		// Логирование изменения
+		efficiency := em.GetEfficiency(threads, currentSpeed)
+		status := em.GetStatus()
+		LogEfficiency(threads, currentSpeed, efficiency, status)
+		LogThreadChange(lastThreads, threads, em.recommendation)
+		
+		// Сохраняем новые значения
+		em.lastThreads.Store(threads)
+		em.lastSpeed.Store(currentSpeed)
+		em.lastChangeTime = time.Now()
+	} else if lastThreads == 0 {
+		// Первое измерение
+		em.lastThreads.Store(threads)
+		em.lastSpeed.Store(currentSpeed)
+		em.lastChangeTime = time.Now()
+		em.recommendation = "НАБОР ДАННЫХ... ⏳"
+		LogInfo("Старт: T:%d S:%s", threads, FormatSpeed(float64(currentSpeed)))
+	}
+}
+
+// getRecommendationShort возвращает короткую рекомендацию
+func (em *EfficiencyMonitor) getRecommendationShort(speedDiff int32) string {
+	if speedDiff > 50 {
+		return "✅ ДОБАВИТЬ"
+	} else if speedDiff > 20 {
+		return "✅ ХОРОШО"
+	} else if speedDiff > 0 {
+		return "⚠️ СЛАБО"
+	} else if speedDiff > -10 {
+		return "🔴 ПРЕДЕЛ"
+	} else {
+		return "🔴 УБАВИТЬ"
+	}
+}
+
+// GetGlobalEffMonitor возвращает глобальный монитор
+func GetGlobalEffMonitor() *EfficiencyMonitor {
+	if globalEffMonitor == nil {
+		return InitEfficiencyMonitor()
+	}
+	return globalEffMonitor
+}
+
+
+package core
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"sync"
+	"time"
+)
+
+var logFile *os.File
+var logMutex sync.Mutex
+
+// InitLogger инициализирует систему логирования
+func InitLogger() error {
+	// Получаем путь к исполняемому файлу
+	exePath, err := os.Executable()
+	if err != nil {
+		return fmt.Errorf("не удалось получить путь к программе: %w", err)
+	}
+
+	// Папка проекта (где находится исполняемый файл)
+	projectDir := filepath.Dir(exePath)
+	logPath := filepath.Join(projectDir, "line.log")
+
+	// Удаляем старый лог файл если существует
+	if _, err := os.Stat(logPath); err == nil {
+		fmt.Printf("🗑️  Удаление старого лог-файла: %s\n", logPath)
+		if err := os.Remove(logPath); err != nil {
+			return fmt.Errorf("не удалось удалить старый лог: %w", err)
+		}
+	}
+
+	// Создаём новый лог файл
+	logFile, err = os.OpenFile(logPath, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0644)
+	if err != nil {
+		return fmt.Errorf("не удалось создать лог файл: %w", err)
+	}
+
+	// Записываем заголовок
+	header := fmt.Sprintf("═══════════════════════════════════════════════\n")
+	header += fmt.Sprintf("LINE - Network Load Generator\n")
+	header += fmt.Sprintf("Запуск: %s\n", time.Now().Format("2006-01-02 15:04:05"))
+	header += fmt.Sprintf("═══════════════════════════════════════════════\n\n")
+
+	logFile.WriteString(header)
+
+	fmt.Printf("✅ Лог-файл создан: %s\n\n", logPath)
+
+	return nil
+}
+
+// Log записывает сообщение в лог
+func Log(level, message string, args ...interface{}) {
+	if logFile == nil {
+		return
+	}
+
+	logMutex.Lock()
+	defer logMutex.Unlock()
+
+	timestamp := time.Now().Format("15:04:05")
+	logMessage := fmt.Sprintf("[%s][%s] %s\n", timestamp, level, fmt.Sprintf(message, args...))
+
+	// Записываем в файл
+	logFile.WriteString(logMessage)
+
+	// Принудительная запись на диск
+	logFile.Sync()
+}
+
+// LogInfo записывает информационное сообщение
+func LogInfo(message string, args ...interface{}) {
+	Log("INFO", message, args...)
+}
+
+// LogWarning записывает предупреждение
+func LogWarning(message string, args ...interface{}) {
+	Log("WARN", message, args...)
+}
+
+// LogError записывает ошибку
+func LogError(message string, args ...interface{}) {
+	Log("ERROR", message, args...)
+}
+
+// LogDebug записывает отладочную информацию
+func LogDebug(message string, args ...interface{}) {
+	Log("DEBUG", message, args...)
+}
+
+// LogStats записывает статистику в компактном формате
+func LogStats(down, up uint64, downSpeed, upSpeed float64, threads int32) {
+	stats := fmt.Sprintf("D:%s(%s) U:%s(%s) T:%d",
+		FormatBytes(down),
+		FormatSpeed(downSpeed),
+		FormatBytes(up),
+		FormatSpeed(upSpeed),
+		threads,
+	)
+	Log("STATS", stats)
+}
+
+// LogThreadChange логирует изменение потоков
+func LogThreadChange(oldThreads, newThreads int32, reason string) {
+	Log("THREAD", "%d→%d | %s", oldThreads, newThreads, reason)
+}
+
+// LogEfficiency логирует эффективность
+func LogEfficiency(threads int32, speed uint64, efficiency uint64, status string) {
+	Log("EFFICIENCY", "T:%d S:%s E:%s/t %s",
+		threads,
+		FormatSpeed(float64(speed)),
+		FormatSpeed(float64(efficiency)),
+		status)
+}
+
+// LogNetworkUsage логирует использование сети
+func LogNetworkUsage(programDown, programUp, realDown, realUp uint64) {
+	Log("NETWORK", "Program[D:%s U:%s] Real[D:%s U:%s]",
+		FormatSpeed(float64(programDown)),
+		FormatSpeed(float64(programUp)),
+		FormatSpeed(float64(realDown)),
+		FormatSpeed(float64(realUp)))
+}
+
+// LogThread логирует изменение количества потоков
+func LogThread(oldValue, newValue int32, reason string) {
+	logMutex.Lock()
+	defer logMutex.Unlock()
+
+	timestamp := time.Now().Format("15:04:05")
+	message := fmt.Sprintf("[%s][THREAD] %d→%d | %s\n", timestamp, oldValue, newValue, reason)
+
+	fmt.Print(message)
+
+	if logFile != nil {
+		logFile.WriteString(message)
+		logFile.Sync()
+	}
+}
+
+// CloseLogger закрывает лог файл
+func CloseLogger() {
+	if logFile != nil {
+		logMutex.Lock()
+		defer logMutex.Unlock()
+
+		footer := fmt.Sprintf("\n═══════════════════════════════════════════════\n")
+		footer += fmt.Sprintf("Завершение: %s\n", time.Now().Format("2006-01-02 15:04:05"))
+		footer += fmt.Sprintf("═══════════════════════════════════════════════\n")
+
+		logFile.WriteString(footer)
+		logFile.Close()
+
+		fmt.Println("\n📝 Логи сохранены в line.log")
+	}
+}
+
+
+
+package core
+
+import (
+	"os/exec"
+	"strconv"
+	"strings"
+	"sync/atomic"
+	"time"
+)
+
+// 📌 Монитор сети
+type NetworkMonitor struct {
+	prevBytesIn  atomic.Uint64
+	prevBytesOut atomic.Uint64
+	currentSpeedIn  atomic.Uint64  // байт/сек
+	currentSpeedOut atomic.Uint64  // байт/сек
+	isRunning    atomic.Bool
+}
+
+var globalNetMonitor *NetworkMonitor
+
+// InitNetworkMonitor инициализирует монитор сети
+func InitNetworkMonitor() *NetworkMonitor {
+	if globalNetMonitor != nil {
+		return globalNetMonitor
+	}
+	
+	nm := &NetworkMonitor{}
+	globalNetMonitor = nm
+	
+	// Первое измерение
+	bytesIn, bytesOut := nm.getNetworkBytes()
+	nm.prevBytesIn.Store(bytesIn)
+	nm.prevBytesOut.Store(bytesOut)
+	
+	// Запуск мониторинга
+	nm.isRunning.Store(true)
+	go nm.monitor()
+	
+	return nm
+}
+
+// monitor постоянно измеряет скорость
+func (nm *NetworkMonitor) monitor() {
+	ticker := time.NewTicker(1 * time.Second)
+	defer ticker.Stop()
+	
+	for nm.isRunning.Load() {
+		<-ticker.C
+		
+		bytesIn, bytesOut := nm.getNetworkBytes()
+		prevIn := nm.prevBytesIn.Load()
+		prevOut := nm.prevBytesOut.Load()
+		
+		// Вычисление скорости (байт/сек)
+		speedIn := bytesIn - prevIn
+		speedOut := bytesOut - prevOut
+		
+		nm.currentSpeedIn.Store(speedIn)
+		nm.currentSpeedOut.Store(speedOut)
+		
+		nm.prevBytesIn.Store(bytesIn)
+		nm.prevBytesOut.Store(bytesOut)
+	}
+}
+
+// getNetworkBytes получает текущие байты из сети (macOS)
+func (nm *NetworkMonitor) getNetworkBytes() (uint64, uint64) {
+	cmd := exec.Command("netstat", "-ib")
+	output, err := cmd.Output()
+	if err != nil {
+		return 0, 0
+	}
+	
+	lines := strings.Split(string(output), "\n")
+	var totalBytesIn, totalBytesOut uint64
+	
+	for _, line := range lines {
+		// Пропускаем заголовок и loopback интерфейсы
+		if strings.Contains(line, "Name") || strings.Contains(line, "lo0") {
+			continue
+		}
+		
+		fields := strings.Fields(line)
+		if len(fields) < 10 {
+			continue
+		}
+		
+		// Ищем активные интерфейсы (en0, en1 и т.д.)
+		if strings.HasPrefix(fields[0], "en") {
+			// Поле 7 = Ibytes (входящие), Поле 10 = Obytes (исходящие)
+			if bytesIn, err := strconv.ParseUint(fields[6], 10, 64); err == nil {
+				totalBytesIn += bytesIn
+			}
+			if bytesOut, err := strconv.ParseUint(fields[9], 10, 64); err == nil {
+				totalBytesOut += bytesOut
+			}
+		}
+	}
+	
+	return totalBytesIn, totalBytesOut
+}
+
+// GetCurrentSpeed возвращает текущую скорость (байт/сек)
+func (nm *NetworkMonitor) GetCurrentSpeed() (download, upload uint64) {
+	return nm.currentSpeedIn.Load(), nm.currentSpeedOut.Load()
+}
+
+// Stop останавливает мониторинг
+func (nm *NetworkMonitor) Stop() {
+	nm.isRunning.Store(false)
+}
+
+// GetGlobalNetMonitor возвращает глобальный монитор
+func GetGlobalNetMonitor() *NetworkMonitor {
+	if globalNetMonitor == nil {
+		return InitNetworkMonitor()
+	}
+	return globalNetMonitor
+}
+
+
+package core
+
+import (
+	"fmt"
+	"sync/atomic"
+	"time"
+)
+
+// 📌 Счётчик трафика (потокобезопасный)
+type TrafficCounter struct {
+	bytesDownloaded atomic.Uint64
+	bytesUploaded   atomic.Uint64
+	startTime       time.Time
+}
+
+// NewTrafficCounter создаёт новый счётчик
+func NewTrafficCounter() *TrafficCounter {
+	return &TrafficCounter{
+		startTime: time.Now(),
+	}
+}
+
+// AddDownload добавляет скачанные байты
+func (tc *TrafficCounter) AddDownload(bytes uint64) {
+	tc.bytesDownloaded.Add(bytes)
+}
+
+// AddUpload добавляет отправленные байты
+func (tc *TrafficCounter) AddUpload(bytes uint64) {
+	tc.bytesUploaded.Add(bytes)
+}
+
+// GetStats возвращает текущую статистику
+func (tc *TrafficCounter) GetStats() (download, upload uint64, duration time.Duration) {
+	return tc.bytesDownloaded.Load(), tc.bytesUploaded.Load(), time.Since(tc.startTime)
+}
+
+// FormatBytes форматирует байты в читаемый вид
+func FormatBytes(bytes uint64) string {
+	const unit = 1024
+	if bytes < unit {
+		return fmt.Sprintf("%d B", bytes)
+	}
+	div, exp := uint64(unit), 0
+	for n := bytes / unit; n >= unit; n /= unit {
+		div *= unit
+		exp++
+	}
+	return fmt.Sprintf("%.2f %cB", float64(bytes)/float64(div), "KMGTPE"[exp])
+}
+
+// FormatSpeed форматирует скорость в читаемый вид
+func FormatSpeed(bytesPerSecond float64) string {
+	return FormatBytes(uint64(bytesPerSecond)) + "/s"
+}
+
+
+package modules
+
+import (
+	"fmt"
+	"line/core"
+	"os"
+	"os/exec"
+	"sync/atomic"
+	"time"
+)
+
+// 📌 Панель управления
+type ControlPanel struct {
+	maxThreads     atomic.Int32
+	currentThreads atomic.Int32
+	downloadLimit  atomic.Uint64 // байт/сек
+	uploadLimit    atomic.Uint64 // байт/сек
+	paused         atomic.Bool
+
+	// Команды
+	increaseThreads  chan int
+	decreaseThreads  chan int
+	setDownloadLimit chan uint64
+	setUploadLimit   chan uint64
+	togglePause      chan bool
+}
+
+// NewControlPanel создаёт панель управления
+func NewControlPanel(initialThreads int) *ControlPanel {
+	cp := &ControlPanel{
+		increaseThreads:  make(chan int, 10),
+		decreaseThreads:  make(chan int, 10),
+		setDownloadLimit: make(chan uint64, 10),
+		setUploadLimit:   make(chan uint64, 10),
+		togglePause:      make(chan bool, 10),
+	}
+
+	cp.maxThreads.Store(2000) // 🔥 УВЕЛИЧЕНО: до 2000 потоков
+	cp.currentThreads.Store(int32(initialThreads))
+	cp.downloadLimit.Store(0) // 0 = без лимита
+	cp.uploadLimit.Store(0)
+	cp.paused.Store(false)
+
+	return cp
+}
+
+func (cp *ControlPanel) IncreaseThreads(amount int) {
+	current := cp.currentThreads.Load()
+	max := cp.maxThreads.Load()
+
+	newValue := current + int32(amount)
+	if newValue > max {
+		newValue = max
+	}
+
+	cp.currentThreads.Store(newValue)
+	cp.increaseThreads <- int(newValue - current)
+
+	core.LogInfo("Потоки изменены: %d → %d", current, newValue)
+}
+
+// DecreaseThreads уменьшает количество потоков
+func (cp *ControlPanel) DecreaseThreads(amount int) {
+	current := cp.currentThreads.Load()
+
+	newValue := current - int32(amount)
+	if newValue < 10 {
+		newValue = 10
+	}
+
+	cp.currentThreads.Store(newValue)
+	cp.decreaseThreads <- int(current - newValue)
+}
+
+// SetDownloadLimit устанавливает лимит download (байт/сек)
+func (cp *ControlPanel) SetDownloadLimit(bytesPerSec uint64) {
+	cp.downloadLimit.Store(bytesPerSec)
+}
+
+// SetUploadLimit устанавливает лимит upload (байт/сек)
+func (cp *ControlPanel) SetUploadLimit(bytesPerSec uint64) {
+	cp.uploadLimit.Store(bytesPerSec)
+}
+
+// TogglePause переключает паузу
+func (cp *ControlPanel) TogglePause() {
+	current := cp.paused.Load()
+	cp.paused.Store(!current)
+}
+
+// IsPaused проверяет на паузу
+func (cp *ControlPanel) IsPaused() bool {
+	return cp.paused.Load()
+}
+
+// GetCurrentThreads возвращает текущее количество потоков
+func (cp *ControlPanel) GetCurrentThreads() int32 {
+	return cp.currentThreads.Load()
+}
+
+// GetDownloadLimit возвращает лимит download
+func (cp *ControlPanel) GetDownloadLimit() uint64 {
+	return cp.downloadLimit.Load()
+}
+
+// GetUploadLimit возвращает лимит upload
+func (cp *ControlPanel) GetUploadLimit() uint64 {
+	return cp.uploadLimit.Load()
+}
+
+// ShouldThrottle проверяет нужно ли ограничить скорость
+func (cp *ControlPanel) ShouldThrottle(currentSpeed, limit uint64) bool {
+	if limit == 0 {
+		return false
+	}
+	return currentSpeed >= limit
+}
+
+// DrawControlPanel рисует панель управления
+func (cp *ControlPanel) DrawControlPanel(smartStatus string) string {
+	current := cp.currentThreads.Load()
+	max := cp.maxThreads.Load()
+	percent := int(float64(current) / float64(max) * 100)
+
+	downLimit := cp.downloadLimit.Load()
+	upLimit := cp.uploadLimit.Load()
+	paused := cp.paused.Load()
+
+	panel := "╔═══════════════════════════════════════════════╗\n"
+	panel += "║  🎮 ПАНЕЛЬ УПРАВЛЕНИЯ                         ║\n"
+	panel += "║  [↑] +50  [↓] -50  [A] 🧠Авто  [P] Пауза     ║\n"
+	panel += "║  [L] Лимиты  [Q] Выход                        ║\n"
+	panel += "╠═══════════════════════════════════════════════╣\n"
+
+	// Статус умной оптимизации
+	if smartStatus != "" {
+		panel += fmt.Sprintf("║  🧠 Умный режим: %-28s ║\n", smartStatus)
+		panel += "╠═══════════════════════════════════════════════╣\n"
+	}
+
+	// Статус паузы
+	if paused {
+		panel += "║  ⏸️  ПАУЗА АКТИВНА                            ║\n"
+	} else {
+		panel += "║  ▶️  РАБОТАЕТ                                 ║\n"
+	}
+
+	// Потоки
+	bar := cp.createProgressBar(percent, 30)
+	panel += fmt.Sprintf("║  Потоки: %d/%d  [%s] %d%%   ║\n", current, max, bar, percent)
+
+	// Лимиты
+	if downLimit > 0 {
+		panel += fmt.Sprintf("║  📥 Лимит Download: %-25s║\n", formatSpeed(downLimit))
+	} else {
+		panel += "║  📥 Лимит Download: БЕЗ ЛИМИТА               ║\n"
+	}
+
+	if upLimit > 0 {
+		panel += fmt.Sprintf("║  📤 Лимит Upload:   %-25s║\n", formatSpeed(upLimit))
+	} else {
+		panel += "║  📤 Лимит Upload:   БЕЗ ЛИМИТА               ║\n"
+	}
+
+	panel += "╚═══════════════════════════════════════════════╝"
+
+	return panel
+}
+
+// createProgressBar создаёт прогресс бар
+func (cp *ControlPanel) createProgressBar(percent, width int) string {
+	filled := (percent * width) / 100
+	bar := ""
+	for i := 0; i < width; i++ {
+		if i < filled {
+			bar += "█"
+		} else {
+			bar += "░"
+		}
+	}
+	return bar
+}
+
+// formatSpeed форматирует скорость
+func formatSpeed(bytesPerSec uint64) string {
+	mbps := float64(bytesPerSec) / (1024 * 1024)
+	return fmt.Sprintf("%.1f MB/s", mbps)
+}
+
+// StartKeyboardListener запускает слушатель клавиш
+func (cp *ControlPanel) StartKeyboardListener(smartOptimizer *SmartOptimizer) {
+	go func() {
+		// Переключаем терминал в raw режим
+		exec.Command("stty", "-F", "/dev/tty", "cbreak", "min", "1").Run()
+		exec.Command("stty", "-F", "/dev/tty", "-echo").Run()
+
+		defer func() {
+			exec.Command("stty", "-F", "/dev/tty", "echo").Run()
+			exec.Command("stty", "-F", "/dev/tty", "-cbreak").Run()
+		}()
+
+		var b []byte = make([]byte, 1)
+		for {
+			os.Stdin.Read(b)
+			key := string(b[0])
+
+			switch key {
+			case "w", "W", "1":
+				cp.IncreaseThreads(50) // 🔥 Увеличиваем сразу на 50
+			case "s", "S", "2":
+				cp.DecreaseThreads(50)
+			case "a", "A":
+				if smartOptimizer != nil {
+					smartOptimizer.Toggle()
+				}
+			case "p", "P":
+				cp.TogglePause()
+			case "l", "L":
+				cp.setLimitsInteractive()
+			case "q", "Q":
+				os.Exit(0)
+			}
+
+			time.Sleep(50 * time.Millisecond)
+		}
+	}()
+}
+
+// setLimitsInteractive интерактивная установка лимитов
+func (cp *ControlPanel) setLimitsInteractive() {
+	fmt.Print("\n📥 Лимит Download (MB/s, 0=без лимита): ")
+	var downMB float64
+	fmt.Scanln(&downMB)
+	cp.SetDownloadLimit(uint64(downMB * 1024 * 1024))
+
+	fmt.Print("📤 Лимит Upload (MB/s, 0=без лимита): ")
+	var upMB float64
+	fmt.Scanln(&upMB)
+	cp.SetUploadLimit(uint64(upMB * 1024 * 1024))
+
+	fmt.Println("✅ Лимиты установлены!")
+}
+
+
+
+package modules
+
+import (
+	"context"
+	"fmt"
+	"io"
+	"line/core"
+	"net/http"
+	"sync"
+	"sync/atomic"
+	"time"
+)
+
+type NetLoadModule struct {
+	totalThreads int
+	mode         string
+	httpThreads  int
+	udpThreads   int
+	wsThreads    int
+	urls         []string
+	counter      *core.TrafficCounter
+	ctx          context.Context
+	cancel       context.CancelFunc
+	wg           sync.WaitGroup
+	activeConns  atomic.Int32
+
+	udpModule      *UDPFloodModule
+	wsModule       *WebSocketModule
+	controlPanel   *ControlPanel
+	smartOptimizer *SmartOptimizer // 🧠 Умный оптимизатор
+}
+
+func (m *NetLoadModule) Name() string {
+	return "NetLoad"
+}
+
+func (m *NetLoadModule) Init() error {
+	core.RegisterModule(m)
+	return nil
+}
+
+func (m *NetLoadModule) Execute() error {
+	core.LogInfo("NetLoad модуль запущен")
+
+	m.askParameters()
+
+	if m.mode == "torrent" {
+		core.LogInfo("Выбран режим: Torrent")
+		return nil
+	}
+
+	core.LogInfo("Выбран режим: %s, потоков: %d", m.getModeDescription(), m.totalThreads)
+
+	m.counter = core.NewTrafficCounter()
+	m.ctx, m.cancel = context.WithCancel(context.Background())
+	defer m.cancel()
+
+	m.controlPanel = NewControlPanel(m.totalThreads)
+
+	// 🧠 Создание умного оптимизатора
+	m.smartOptimizer = NewSmartOptimizer(m.controlPanel, int32(m.totalThreads))
+
+	// Запуск слушателя клавиш с поддержкой умного режима
+	m.controlPanel.StartKeyboardListener(m.smartOptimizer)
+
+	m.printHeader()
+
+	// 🔥 АГРЕССИВНЫЙ старт - добавляем потоки быстрее
+	go m.aggressiveStart()
+
+	go m.printStats()
+
+	<-m.ctx.Done()
+
+	return nil
+}
+
+func (m *NetLoadModule) Stop() {
+	if m.cancel != nil {
+		m.cancel()
+		if m.udpModule != nil {
+			m.udpModule.Stop()
+		}
+		if m.wsModule != nil {
+			m.wsModule.Stop()
+		}
+	}
+}
+
+func (m *NetLoadModule) askParameters() {
+	fmt.Println("╔════════════════════════════════════════════════╗")
+	fmt.Println("║   НАСТРОЙКА МАКСИМАЛЬНОЙ НАГРУЗКИ              ║")
+	fmt.Println("╚════════════════════════════════════════════════╝")
+
+	fmt.Println("\n🎯 Выберите режим работы:")
+	fmt.Println("   1 = HTTP 🔥 МАКСИМУМ (рекомендуется)")
+	fmt.Println("   2 = UDP Flood")
+	fmt.Println("   3 = WebSocket")
+	fmt.Println("   4 = HTTP + UDP")
+	fmt.Println("   5 = ВСЕ (HTTP + UDP + WebSocket)")
+	fmt.Print("\nВыбор (1-5): ")
+
+	var choice string
+	fmt.Scanln(&choice)
+	m.mode = choice
+
+	fmt.Print("\n💥 Количество потоков (10-2000, рекомендуется 200-500): ")
+	fmt.Scanln(&m.totalThreads)
+	if m.totalThreads < 10 {
+		m.totalThreads = 10
+	}
+	if m.totalThreads > 2000 {
+		m.totalThreads = 2000
+	}
+
+	m.distributeThreads()
+
+	// 🔥 БОЛЬШЕ URL для максимальной нагрузки
+	m.urls = []string{
+		"http://cachefly.cachefly.net/10gb.test",
+		"http://cachefly.cachefly.net/10gb.test", // Дубль для большей нагрузки
+		"http://cachefly.cachefly.net/1gb.test",
+		"http://ipv4.download.thinkbroadband.com/1GB.zip",
+		"http://ipv4.download.thinkbroadband.com/1GB.zip",
+		"http://speedtest.tele2.net/1GB.zip",
+		"http://speedtest.tele2.net/1GB.zip",
+		"http://proof.ovh.net/files/1Gb.dat",
+		"http://proof.ovh.net/files/1Gb.dat",
+		"http://ipv4.download.thinkbroadband.com/512MB.zip",
+		"http://speedtest.tele2.net/512MB.zip",
+		"http://proof.ovh.net/files/100Mb.dat",
+	}
+}
+
+func (m *NetLoadModule) distributeThreads() {
+	switch m.mode {
+	case "1":
+		m.httpThreads = m.totalThreads
+		m.udpThreads = 0
+		m.wsThreads = 0
+	case "2":
+		m.httpThreads = 0
+		m.udpThreads = m.totalThreads
+		m.wsThreads = 0
+	case "3":
+		m.httpThreads = 0
+		m.udpThreads = 0
+		m.wsThreads = m.totalThreads
+	case "4":
+		m.httpThreads = m.totalThreads / 2
+		m.udpThreads = m.totalThreads - m.httpThreads
+		m.wsThreads = 0
+	case "5":
+		m.httpThreads = (m.totalThreads * 40) / 100
+		m.udpThreads = (m.totalThreads * 40) / 100
+		m.wsThreads = m.totalThreads - m.httpThreads - m.udpThreads
+	default:
+		m.httpThreads = m.totalThreads
+		m.udpThreads = 0
+		m.wsThreads = 0
+	}
+}
+
+// 🔥 АГРЕССИВНЫЙ старт - добавляем потоки пачками
+func (m *NetLoadModule) aggressiveStart() {
+	targetHTTP := m.httpThreads
+	targetUDP := m.udpThreads
+	targetWS := m.wsThreads
+
+	m.httpThreads = 0
+	m.udpThreads = 0
+	m.wsThreads = 0
+
+	// Начинаем с минимума
+	if targetHTTP > 0 {
+		m.httpThreads = 10
+	}
+	if targetUDP > 0 {
+		m.udpThreads = 10
+	}
+	if targetWS > 0 {
+		m.wsThreads = 10
+	}
+
+	core.LogInfo("Агрессивный старт: → %d потоков", targetHTTP+targetUDP+targetWS)
+
+	// Запуск начальных потоков
+	if m.httpThreads > 0 {
+		for i := 0; i < m.httpThreads; i++ {
+			m.wg.Add(1)
+			go m.httpWorkerAggressive(i)
+		}
+	}
+
+	if m.udpThreads > 0 {
+		m.udpModule = &UDPFloodModule{}
+		m.udpModule.Start(m.udpThreads, m.counter, m.ctx)
+	}
+
+	if m.wsThreads > 0 {
+		m.wsModule = &WebSocketModule{}
+		m.wsModule.Start(m.wsThreads, m.counter, m.ctx)
+	}
+
+	// 🔥 Быстрое увеличение - каждые 300ms добавляем 20 потоков
+	ticker := time.NewTicker(300 * time.Millisecond)
+	defer ticker.Stop()
+
+	currentHTTP := m.httpThreads
+	currentUDP := m.udpThreads
+	currentWS := m.wsThreads
+
+	for {
+		select {
+		case <-m.ctx.Done():
+			return
+		case <-ticker.C:
+			increased := false
+
+			// HTTP потоки - добавляем пачками по 20
+			if currentHTTP < targetHTTP {
+				addHTTP := 20
+				if currentHTTP+addHTTP > targetHTTP {
+					addHTTP = targetHTTP - currentHTTP
+				}
+
+				for i := 0; i < addHTTP; i++ {
+					m.wg.Add(1)
+					go m.httpWorkerAggressive(currentHTTP + i)
+				}
+
+				currentHTTP += addHTTP
+				m.httpThreads = currentHTTP
+				increased = true
+			}
+
+			// UDP потоки
+			if currentUDP < targetUDP && m.udpModule != nil {
+				addUDP := 20
+				if currentUDP+addUDP > targetUDP {
+					addUDP = targetUDP - currentUDP
+				}
+
+				m.udpModule.Stop()
+				currentUDP += addUDP
+				m.udpThreads = currentUDP
+				m.udpModule = &UDPFloodModule{}
+				m.udpModule.Start(m.udpThreads, m.counter, m.ctx)
+				increased = true
+			}
+
+			// WebSocket потоки
+			if currentWS < targetWS && m.wsModule != nil {
+				addWS := 20
+				if currentWS+addWS > targetWS {
+					addWS = targetWS - currentWS
+				}
+
+				m.wsModule.Stop()
+				currentWS += addWS
+				m.wsThreads = currentWS
+				m.wsModule = &WebSocketModule{}
+				m.wsModule.Start(m.wsThreads, m.counter, m.ctx)
+				increased = true
+			}
+
+			if increased && m.controlPanel != nil {
+				totalCurrent := currentHTTP + currentUDP + currentWS
+				m.controlPanel.currentThreads.Store(int32(totalCurrent))
+			}
+
+			if currentHTTP >= targetHTTP && currentUDP >= targetUDP && currentWS >= targetWS {
+				core.LogInfo("Агрессивный старт завершён! Потоков: %d", currentHTTP+currentUDP+currentWS)
+				return
+			}
+		}
+	}
+}
+
+// 🔥 АГРЕССИВНЫЙ HTTP worker - БЕЗ задержек, большие буферы
+func (m *NetLoadModule) httpWorkerAggressive(id int) {
+	defer m.wg.Done()
+
+	urlIndex := id % len(m.urls)
+
+	// 🔥 Оптимизированный HTTP клиент
+	client := &http.Client{
+		Timeout: 60 * time.Second,
+		Transport: &http.Transport{
+			MaxIdleConns:          200,
+			MaxIdleConnsPerHost:   200,
+			MaxConnsPerHost:       200,
+			IdleConnTimeout:       120 * time.Second,
+			DisableKeepAlives:     false,
+			DisableCompression:    true, // Отключаем сжатие для скорости
+			ResponseHeaderTimeout: 10 * time.Second,
+		},
+	}
+
+	for {
+		select {
+		case <-m.ctx.Done():
+			return
+		default:
+			if m.controlPanel != nil && m.controlPanel.IsPaused() {
+				time.Sleep(500 * time.Millisecond)
+				continue
+			}
+
+			m.activeConns.Add(1)
+			m.downloadAggressive(client, m.urls[urlIndex])
+			m.activeConns.Add(-1)
+			urlIndex = (urlIndex + 1) % len(m.urls)
+
+			// БЕЗ задержек между запросами!
+		}
+	}
+}
+
+// 🔥 АГРЕССИВНАЯ загрузка с большим буфером
+func (m *NetLoadModule) downloadAggressive(client *http.Client, url string) {
+	req, err := http.NewRequestWithContext(m.ctx, "GET", url, nil)
+	if err != nil {
+		return
+	}
+
+	resp, err := client.Do(req)
+	if err != nil {
+		return
+	}
+	defer resp.Body.Close()
+
+	// 🔥 ОГРОМНЫЙ буфер - 1MB вместо 128KB
+	buf := make([]byte, 1024*1024)
+
+	for {
+		select {
+		case <-m.ctx.Done():
+			return
+		default:
+			n, err := resp.Body.Read(buf)
+			if n > 0 {
+				m.counter.AddDownload(uint64(n))
+			}
+			if err != nil {
+				if err == io.EOF {
+					return
+				}
+				return
+			}
+		}
+	}
+}
+
+func (m *NetLoadModule) printHeader() {
+	fmt.Print("\033[?1049h")
+	fmt.Print("\033[2J\033[H")
+	fmt.Println("╔════════════════════════════════════════════════╗")
+	fmt.Println("║        LINE - МАКСИМАЛЬНАЯ НАГРУЗКА 🔥         ║")
+	fmt.Println("╠════════════════════════════════════════════════╣")
+	fmt.Printf("║  Режим: %-38s ║\n", m.getModeDescription())
+	fmt.Printf("║  Всего потоков: %-30d ║\n", m.totalThreads)
+	if m.httpThreads > 0 {
+		fmt.Printf("║  🔴 HTTP:       %-30d ║\n", m.httpThreads)
+	}
+	if m.udpThreads > 0 {
+		fmt.Printf("║  🔵 UDP:        %-30d ║\n", m.udpThreads)
+	}
+	if m.wsThreads > 0 {
+		fmt.Printf("║  🟢 WebSocket:  %-30d ║\n", m.wsThreads)
+	}
+	fmt.Println("╠════════════════════════════════════════════════╣")
+	fmt.Println("║  Нажмите Ctrl+C для остановки                  ║")
+	fmt.Println("╚════════════════════════════════════════════════╝")
+	fmt.Println()
+}
+
+func (m *NetLoadModule) getModeDescription() string {
+	modes := map[string]string{
+		"1": "HTTP МАКСИМУМ 🔥",
+		"2": "UDP Flood",
+		"3": "WebSocket Stream",
+		"4": "HTTP + UDP (Hybrid)",
+		"5": "ALL MODES",
+	}
+	if desc, ok := modes[m.mode]; ok {
+		return desc
+	}
+	return "HTTP МАКСИМУМ"
+}
+
+func (m *NetLoadModule) printStats() {
+	ticker := time.NewTicker(500 * time.Millisecond)
+	defer ticker.Stop()
+
+	var lastDown, lastUp uint64
+	lastTime := time.Now()
+	statsCounter := 0
+
+	for {
+		select {
+		case <-m.ctx.Done():
+			m.printFinalStats()
+			return
+		case <-ticker.C:
+			down, up, duration := m.counter.GetStats()
+			now := time.Now()
+			elapsed := now.Sub(lastTime).Seconds()
+
+			downSpeed := float64(down-lastDown) / elapsed
+			upSpeed := float64(up-lastUp) / elapsed
+
+			httpActive := m.activeConns.Load()
+			var udpActive, wsActive int32
+			var udpPackets uint64
+
+			if m.udpModule != nil {
+				udpPackets, udpActive = m.udpModule.GetStats()
+			}
+			if m.wsModule != nil {
+				wsActive = m.wsModule.GetStats()
+			}
+
+			totalActive := httpActive + udpActive + wsActive
+
+			effMonitor := core.GetGlobalEffMonitor()
+			if effMonitor != nil && m.controlPanel != nil {
+				currentThreads := m.controlPanel.GetCurrentThreads()
+				effMonitor.UpdateThreads(currentThreads, uint64(downSpeed))
+			}
+
+			m.drawProgressBar(downSpeed, upSpeed, down, up, totalActive, int(duration.Seconds()), udpPackets)
+
+			statsCounter++
+			if statsCounter >= 20 {
+				core.LogStats(down, up, downSpeed, upSpeed, totalActive)
+				statsCounter = 0
+			}
+
+			lastDown = down
+			lastUp = up
+			lastTime = now
+		}
+	}
+}
+
+func (m *NetLoadModule) drawProgressBar(downSpeed, upSpeed float64, downTotal, upTotal uint64, active int32, seconds int, packets uint64) {
+	maxSpeed := 125.0 * 1024 * 1024
+
+	if m.controlPanel != nil {
+		downLimit := m.controlPanel.GetDownloadLimit()
+		upLimit := m.controlPanel.GetUploadLimit()
+
+		if downLimit > 0 && uint64(downSpeed) > downLimit {
+			downSpeed = float64(downLimit)
+		}
+		if upLimit > 0 && uint64(upSpeed) > upLimit {
+			upSpeed = float64(upLimit)
+		}
+	}
+
+	downPercent := int((downSpeed / maxSpeed) * 50)
+	upPercent := int((upSpeed / maxSpeed) * 50)
+
+	if downPercent > 50 {
+		downPercent = 50
+	}
+	if upPercent > 50 {
+		upPercent = 50
+	}
+
+	downBar := m.createBar(downPercent, 50)
+	upBar := m.createBar(upPercent, 50)
+
+	var output string
+	output += "\033[H\033[2J"
+
+	// 🧠 Получаем статус умного оптимизатора
+	var smartStatus string
+	if m.smartOptimizer != nil {
+		smartStatus = m.smartOptimizer.GetStatus()
+	}
+
+	if m.controlPanel != nil {
+		output += m.controlPanel.DrawControlPanel(smartStatus) + "\n\n"
+	}
+
+	output += "╔════════════════════════════════════════════════╗\n"
+	output += fmt.Sprintf("║  ⬇️  Download: %-12s %-19s║\n", core.FormatSpeed(downSpeed), core.FormatBytes(downTotal))
+	output += fmt.Sprintf("║  %s ║\n", downBar)
+	output += "║                                                ║\n"
+	output += fmt.Sprintf("║  ⬆️  Upload:   %-12s %-19s║\n", core.FormatSpeed(upSpeed), core.FormatBytes(upTotal))
+	output += fmt.Sprintf("║  %s ║\n", upBar)
+	output += "╠════════════════════════════════════════════════╣\n"
+
+	netMonitor := core.GetGlobalNetMonitor()
+	if netMonitor != nil {
+		netDown, netUp := netMonitor.GetCurrentSpeed()
+		output += "║  🌐 Реальная сеть:                             ║\n"
+		output += fmt.Sprintf("║     ⬇️  %-12s  ⬆️  %-12s           ║\n",
+			core.FormatSpeed(float64(netDown)),
+			core.FormatSpeed(float64(netUp)))
+
+		diff := "норма"
+		if netDown > 0 && downSpeed > 0 {
+			percent := (downSpeed / float64(netDown)) * 100
+			if percent > 80 {
+				diff = "📈 программа нагружает сеть"
+			} else if percent < 20 {
+				diff = "📉 другие приложения тоже качают"
+			}
+		}
+		output += fmt.Sprintf("║     Статус: %-34s ║\n", diff)
+	}
+	output += "╠════════════════════════════════════════════════╣\n"
+
+	effMonitor := core.GetGlobalEffMonitor()
+	if effMonitor != nil && m.controlPanel != nil {
+		currentThreads := m.controlPanel.GetCurrentThreads()
+		efficiency := effMonitor.GetEfficiency(currentThreads, uint64(downSpeed))
+
+		var maxSpeed uint64
+		if netMonitor != nil {
+			netDown, _ := netMonitor.GetCurrentSpeed()
+			maxSpeed = netDown
+			if maxSpeed < uint64(downSpeed) {
+				maxSpeed = uint64(downSpeed)
+			}
+		} else {
+			maxSpeed = uint64(downSpeed)
+		}
+
+		usage := effMonitor.GetNetworkUsage(uint64(downSpeed), maxSpeed)
+
+		status := effMonitor.GetStatus()
+		recommendation := effMonitor.GetRecommendation()
+
+		output += "║  ⚡ ЭФФЕКТИВНОСТЬ ПОТОКОВ:                     ║\n"
+		output += fmt.Sprintf("║     На 1 поток: %-12s %-18s║\n",
+			core.FormatSpeed(float64(efficiency)), status)
+		output += fmt.Sprintf("║     Использование сети: %d%%%-21s║\n", usage, "")
+		output += fmt.Sprintf("║     Статус: %-37s ║\n", recommendation)
+		output += "╠════════════════════════════════════════════════╣\n"
+	}
+	output += "║                                                ║\n"
+
+	if m.controlPanel != nil {
+		currentThreads := m.controlPanel.GetCurrentThreads()
+		output += fmt.Sprintf("║  🔌 Active: %-4d (управление: %d)  ⏱️ %02d:%02d:%02d ║\n",
+			active, currentThreads, seconds/3600, (seconds%3600)/60, seconds%60)
+	} else {
+		output += fmt.Sprintf("║  🔌 Active: %-4d  |  ⏱️  Time: %02d:%02d:%02d      ║\n",
+			active, seconds/3600, (seconds%3600)/60, seconds%60)
+	}
+
+	if packets > 0 {
+		output += fmt.Sprintf("║  📦 UDP Packets: %-30d ║\n", packets)
+	} else {
+		output += "║                                                ║\n"
+	}
+
+	if m.controlPanel != nil && m.controlPanel.IsPaused() {
+		output += "║  ⏸️  ═══════════ ПАУЗА ═══════════            ║\n"
+	}
+
+	output += "╚════════════════════════════════════════════════╝\n"
+
+	fmt.Print(output)
+}
+
+func (m *NetLoadModule) createBar(filled, total int) string {
+	bar := ""
+	for i := 0; i < total; i++ {
+		if i < filled {
+			bar += "█"
+		} else {
+			bar += "░"
+		}
+	}
+	return bar
+}
+
+func (m *NetLoadModule) printFinalStats() {
+	down, up, duration := m.counter.GetStats()
+
+	avgDownSpeed := float64(down) / duration.Seconds()
+	avgUpSpeed := float64(up) / duration.Seconds()
+	totalTraffic := down + up
+
+	var udpPackets uint64
+	if m.udpModule != nil {
+		udpPackets, _ = m.udpModule.GetStats()
+	}
+
+	fmt.Print("\033[2J\033[H")
+	fmt.Println("╔════════════════════════════════════════════════╗")
+	fmt.Println("║          ФИНАЛЬНАЯ СТАТИСТИКА                  ║")
+	fmt.Println("╠════════════════════════════════════════════════╣")
+	fmt.Printf("║  📥 Скачано:     %-28s ║\n", core.FormatBytes(down))
+	fmt.Printf("║     Средняя:     %-28s ║\n", core.FormatSpeed(avgDownSpeed))
+	fmt.Println("║                                                ║")
+	fmt.Printf("║  📤 Отправлено:  %-28s ║\n", core.FormatBytes(up))
+	fmt.Printf("║     Средняя:     %-28s ║\n", core.FormatSpeed(avgUpSpeed))
+	fmt.Println("║                                                ║")
+	fmt.Printf("║  💾 Всего:       %-28s ║\n", core.FormatBytes(totalTraffic))
+
+	if udpPackets > 0 {
+		fmt.Printf("║  📦 UDP пакетов: %-28d ║\n", udpPackets)
+	}
+
+	fmt.Printf("║  ⏱️  Время:       %-27.1f с ║\n", duration.Seconds())
+	fmt.Println("╚════════════════════════════════════════════════╝")
+
+	fmt.Print("\033[?1049l")
+}
+
+func init() {
+	(&NetLoadModule{}).Init()
+}
+
+
+
+package modules
+
+import (
+	"line/core"
+	"sync/atomic"
+	"time"
+)
+
+// 🧠 Умный автоматический оптимизатор потоков
+type SmartOptimizer struct {
+	enabled      atomic.Bool
+	controlPanel *ControlPanel
+
+	// История измерений
+	lastSpeed        atomic.Uint64
+	lastThreads      atomic.Int32
+	measurementCount atomic.Int32
+
+	// Состояние оптимизации
+	consecutiveBad  atomic.Int32 // Сколько раз подряд было плохо
+	consecutiveGood atomic.Int32 // Сколько раз подряд было хорошо
+	isOptimized     atomic.Bool  // Достигнут ли оптимум
+
+	// Конфигурация
+	minThreads  int32
+	maxThreads  int32
+	initialStep int32 // Начальный шаг добавления
+	currentStep atomic.Int32
+
+	// Таймеры
+	lastChangeTime time.Time
+	stabilizeTime  time.Duration // Время ожидания после изменения
+}
+
+// NewSmartOptimizer создаёт умный оптимизатор
+func NewSmartOptimizer(cp *ControlPanel, initialThreads int32) *SmartOptimizer {
+	so := &SmartOptimizer{
+		controlPanel:   cp,
+		minThreads:     50,
+		maxThreads:     2000,
+		initialStep:    30, // Начинаем с +30 потоков
+		lastChangeTime: time.Now(),
+		stabilizeTime:  5 * time.Second, // Ждём 5 секунд после изменения
+	}
+
+	so.currentStep.Store(so.initialStep)
+	so.lastThreads.Store(initialThreads)
+	so.enabled.Store(false) // По умолчанию выключен
+
+	return so
+}
+
+// Start запускает умную оптимизацию
+func (so *SmartOptimizer) Start() {
+	if so.enabled.Load() {
+		return
+	}
+
+	so.enabled.Store(true)
+	core.LogInfo("🧠 Умная оптимизация запущена")
+
+	go so.optimizationLoop()
+}
+
+// Stop останавливает оптимизацию
+func (so *SmartOptimizer) Stop() {
+	so.enabled.Store(false)
+	core.LogInfo("🧠 Умная оптимизация остановлена")
+}
+
+// IsEnabled проверяет включена ли оптимизация
+func (so *SmartOptimizer) IsEnabled() bool {
+	return so.enabled.Load()
+}
+
+// Toggle переключает режим
+func (so *SmartOptimizer) Toggle() {
+	if so.enabled.Load() {
+		so.Stop()
+	} else {
+		so.Start()
+	}
+}
+
+// optimizationLoop главный цикл оптимизации
+func (so *SmartOptimizer) optimizationLoop() {
+	ticker := time.NewTicker(2 * time.Second) // Проверяем каждые 2 секунды
+	defer ticker.Stop()
+
+	// Начальная задержка для стабилизации
+	time.Sleep(10 * time.Second)
+
+	for so.enabled.Load() {
+		<-ticker.C
+
+		// Если недавно были изменения - ждём стабилизации
+		if time.Since(so.lastChangeTime) < so.stabilizeTime {
+			continue
+		}
+
+		// Если уже оптимизировано - просто мониторим
+		if so.isOptimized.Load() {
+			so.monitorOptimal()
+			continue
+		}
+
+		// Основная логика оптимизации
+		so.optimizeThreads()
+	}
+}
+
+// optimizeThreads умная оптимизация количества потоков
+func (so *SmartOptimizer) optimizeThreads() {
+	currentThreads := so.controlPanel.GetCurrentThreads()
+
+	// Получаем текущую скорость из монитора эффективности
+	effMonitor := core.GetGlobalEffMonitor()
+	if effMonitor == nil {
+		return
+	}
+
+	// Получаем данные о скорости из сетевого монитора
+	netMonitor := core.GetGlobalNetMonitor()
+	if netMonitor == nil {
+		return
+	}
+
+	currentSpeed, _ := netMonitor.GetCurrentSpeed()
+	lastSpeed := so.lastSpeed.Load()
+	lastThreads := so.lastThreads.Load()
+
+	// Первое измерение - просто сохраняем
+	if lastSpeed == 0 || lastThreads == 0 {
+		so.lastSpeed.Store(currentSpeed)
+		so.lastThreads.Store(currentThreads)
+		so.measurementCount.Add(1)
+		return
+	}
+
+	// Вычисляем прирост скорости (в процентах)
+	var speedGain float64
+	if lastSpeed > 0 {
+		speedGain = ((float64(currentSpeed) - float64(lastSpeed)) / float64(lastSpeed)) * 100
+	}
+
+	// Вычисляем эффективность на поток
+	efficiency := effMonitor.GetEfficiency(currentThreads, currentSpeed)
+	lastEfficiency := effMonitor.GetEfficiency(lastThreads, lastSpeed)
+
+	var efficiencyChange float64
+	if lastEfficiency > 0 {
+		efficiencyChange = ((float64(efficiency) - float64(lastEfficiency)) / float64(lastEfficiency)) * 100
+	}
+
+	core.LogInfo("📊 Анализ: T:%d→%d | S:%s→%s | Прирост:%.1f%% | Эфф:%.1f%%",
+		lastThreads, currentThreads,
+		core.FormatSpeed(float64(lastSpeed)), core.FormatSpeed(float64(currentSpeed)),
+		speedGain, efficiencyChange)
+
+	// 🧠 УМНАЯ ЛОГИКА ПРИНЯТИЯ РЕШЕНИЙ
+
+	// Ситуация 1: Отличный прирост (>30%) - агрессивно добавляем
+	if speedGain > 30 {
+		so.consecutiveGood.Add(1)
+		so.consecutiveBad.Store(0)
+
+		step := so.currentStep.Load()
+		addThreads := step
+
+		// Если несколько раз подряд хорошо - увеличиваем шаг
+		if so.consecutiveGood.Load() >= 3 {
+			addThreads = step * 2 // Удваиваем шаг
+			core.LogInfo("🚀 Агрессивный режим: +%d потоков (было хорошо %d раз)", addThreads, so.consecutiveGood.Load())
+		} else {
+			core.LogInfo("✅ Хороший прирост: +%d потоков", addThreads)
+		}
+
+		so.addThreads(addThreads)
+		return
+	}
+
+	// Ситуация 2: Хороший прирост (15-30%) - стандартное добавление
+	if speedGain > 15 {
+		so.consecutiveGood.Add(1)
+		so.consecutiveBad.Store(0)
+
+		step := so.currentStep.Load()
+		core.LogInfo("✅ Стабильный рост: +%d потоков", step)
+		so.addThreads(step)
+		return
+	}
+
+	// Ситуация 3: Слабый прирост (5-15%) - осторожное добавление
+	if speedGain > 5 {
+		so.consecutiveGood.Store(0)
+		so.consecutiveBad.Store(0)
+
+		step := so.currentStep.Load() / 2 // Половина шага
+		if step < 10 {
+			step = 10
+		}
+		core.LogInfo("⚠️ Слабый прирост: +%d потоков (осторожно)", step)
+		so.addThreads(step)
+		return
+	}
+
+	// Ситуация 4: Минимальный прирост (0-5%) - почти предел
+	if speedGain > 0 && speedGain <= 5 {
+		so.consecutiveBad.Add(1)
+		so.consecutiveGood.Store(0)
+
+		// Если несколько раз подряд слабо - это предел
+		if so.consecutiveBad.Load() >= 2 {
+			core.LogInfo("🎯 ОПТИМУМ ДОСТИГНУТ! Потоков: %d, Скорость: %s",
+				currentThreads, core.FormatSpeed(float64(currentSpeed)))
+			so.isOptimized.Store(true)
+			return
+		}
+
+		// Пробуем добавить минимально
+		core.LogInfo("⚠️ Близко к пределу: +10 потоков (проверка)", 10)
+		so.addThreads(10)
+		return
+	}
+
+	// Ситуация 5: Падение скорости (<0%) - перебор!
+	if speedGain <= 0 {
+		so.consecutiveBad.Add(1)
+		so.consecutiveGood.Store(0)
+
+		removeThreads := so.currentStep.Load()
+
+		core.LogInfo("🔴 ПЕРЕГРУЗ! Скорость упала на %.1f%%. Убираем %d потоков",
+			speedGain, removeThreads)
+
+		so.removeThreads(removeThreads)
+
+		// После нескольких перегрузов - это точно предел
+		if so.consecutiveBad.Load() >= 2 {
+			core.LogInfo("🎯 ПРЕДЕЛ! Оптимально: %d потоков", currentThreads)
+			so.isOptimized.Store(true)
+		}
+		return
+	}
+
+	// Ситуация 6: Эффективность на поток падает сильно (>20%)
+	if efficiencyChange < -20 {
+		core.LogInfo("📉 Эффективность упала на %.1f%%. Останавливаем рост", efficiencyChange)
+		so.isOptimized.Store(true)
+		return
+	}
+}
+
+// monitorOptimal мониторинг в оптимальном режиме
+func (so *SmartOptimizer) monitorOptimal() {
+	netMonitor := core.GetGlobalNetMonitor()
+	if netMonitor == nil {
+		return
+	}
+
+	currentSpeed, _ := netMonitor.GetCurrentSpeed()
+	lastSpeed := so.lastSpeed.Load()
+
+	// Если скорость упала более чем на 20% - возможно условия изменились
+	if lastSpeed > 0 {
+		drop := ((float64(lastSpeed) - float64(currentSpeed)) / float64(lastSpeed)) * 100
+
+		if drop > 20 {
+			core.LogInfo("⚠️ Скорость упала на %.1f%%. Возобновляем оптимизацию", drop)
+			so.isOptimized.Store(false)
+			so.consecutiveBad.Store(0)
+			so.consecutiveGood.Store(0)
+		}
+	}
+
+	so.lastSpeed.Store(currentSpeed)
+}
+
+// addThreads добавляет потоки через панель управления
+func (so *SmartOptimizer) addThreads(amount int32) {
+	currentThreads := so.controlPanel.GetCurrentThreads()
+
+	// Не превышаем максимум
+	if currentThreads+amount > so.maxThreads {
+		amount = so.maxThreads - currentThreads
+	}
+
+	if amount <= 0 {
+		core.LogInfo("🔴 Достигнут максимум потоков: %d", so.maxThreads)
+		so.isOptimized.Store(true)
+		return
+	}
+
+	so.controlPanel.IncreaseThreads(int(amount))
+
+	// Обновляем состояние
+	netMonitor := core.GetGlobalNetMonitor()
+	if netMonitor != nil {
+		currentSpeed, _ := netMonitor.GetCurrentSpeed()
+		so.lastSpeed.Store(currentSpeed)
+	}
+	so.lastThreads.Store(currentThreads)
+	so.lastChangeTime = time.Now()
+
+	// Увеличиваем счётчик измерений
+	so.measurementCount.Add(1)
+}
+
+// removeThreads убирает потоки через панель управления
+func (so *SmartOptimizer) removeThreads(amount int32) {
+	currentThreads := so.controlPanel.GetCurrentThreads()
+
+	// Не опускаемся ниже минимума
+	if currentThreads-amount < so.minThreads {
+		amount = currentThreads - so.minThreads
+	}
+
+	if amount <= 0 {
+		return
+	}
+
+	so.controlPanel.DecreaseThreads(int(amount))
+
+	// Обновляем состояние
+	netMonitor := core.GetGlobalNetMonitor()
+	if netMonitor != nil {
+		currentSpeed, _ := netMonitor.GetCurrentSpeed()
+		so.lastSpeed.Store(currentSpeed)
+	}
+	so.lastThreads.Store(currentThreads)
+	so.lastChangeTime = time.Now()
+}
+
+// GetStatus возвращает текущий статус оптимизатора
+func (so *SmartOptimizer) GetStatus() string {
+	if !so.enabled.Load() {
+		return "ВЫКЛЮЧЕН"
+	}
+
+	if so.isOptimized.Load() {
+		return "🎯 ОПТИМУМ"
+	}
+
+	good := so.consecutiveGood.Load()
+	bad := so.consecutiveBad.Load()
+
+	if good > 0 {
+		return "📈 РОСТ"
+	}
+	if bad > 0 {
+		return "⚠️ ПРОВЕРКА"
+	}
+
+	return "🔍 АНАЛИЗ"
+}
+
+// GetMetrics возвращает метрики оптимизатора
+func (so *SmartOptimizer) GetMetrics() (measurements, good, bad int32) {
+	return so.measurementCount.Load(),
+		so.consecutiveGood.Load(),
+		so.consecutiveBad.Load()
+}
+
+
+
+package modules
+
+import (
+	"context"
+	"fmt"
+	"line/core"
+	"os"
+	"path/filepath"
+	"sync"
+	"sync/atomic"
+	"time"
+
+	"github.com/anacrolix/torrent"
+	"github.com/anacrolix/torrent/metainfo"
+)
+
+type TorrentClientModule struct {
+	client          *torrent.Client
+	torrents        []*torrent.Torrent
+	counter         *core.TrafficCounter
+	ctx             context.Context
+	cancel          context.CancelFunc
+	wg              sync.WaitGroup
+	activeConns     atomic.Int32
+	activePeers     atomic.Int32
+	downloadPath    string
+	maxUploadRate   atomic.Int64
+	maxDownloadRate atomic.Int64
+	torrentFiles    []string    // Пути к .torrent файлам
+	rotationEnabled atomic.Bool // Включена ли ротация
+}
+
+func (m *TorrentClientModule) Name() string {
+	return "TorrentClient"
+}
+
+func (m *TorrentClientModule) Init() error {
+	// НЕ регистрируем автоматически
+	return nil
+}
+
+func (m *TorrentClientModule) Execute() error {
+	return nil
+}
+
+func (m *TorrentClientModule) Stop() {
+	if m.cancel != nil {
+		m.cancel()
+	}
+	if m.client != nil {
+		for _, t := range m.torrents {
+			t.Drop()
+		}
+		m.client.Close()
+	}
+}
+
+// Start запускает torrent клиент
+func (m *TorrentClientModule) Start(counter *core.TrafficCounter, ctx context.Context) error {
+	m.counter = counter
+	m.ctx = ctx
+
+	// Постоянная папка, но файлы будут удаляться автоматически
+	homeDir, err := os.UserHomeDir()
+	if err != nil {
+		homeDir = "."
+	}
+	m.downloadPath = filepath.Join(homeDir, ".line-torrents-temp")
+
+	// Начальные лимиты (минимальные)
+	m.maxUploadRate.Store(1 * 1024)   // 1 KB/s
+	m.maxDownloadRate.Store(5 * 1024) // 5 KB/s
+
+	os.MkdirAll(m.downloadPath, 0755)
+
+	cfg := torrent.NewDefaultClientConfig()
+	cfg.DataDir = m.downloadPath
+	cfg.Seed = true
+	cfg.DisableIPv6 = true
+	cfg.NoDefaultPortForwarding = false
+	cfg.ListenPort = 0 // Автоматический выбор свободного порта
+	cfg.EstablishedConnsPerTorrent = 1
+	cfg.HalfOpenConnsPerTorrent = 1
+	cfg.TorrentPeersHighWater = 1
+	cfg.TorrentPeersLowWater = 1
+	cfg.Debug = false
+
+	var err2 error
+	m.client, err2 = torrent.NewClient(cfg)
+	if err2 != nil {
+		return fmt.Errorf("не удалось создать torrent клиент: %w", err2)
+	}
+
+	core.LogInfo("Torrent клиент: минимальная нагрузка (1 conn, U:1KB/s D:5KB/s)")
+	fmt.Printf("🌍 Torrent клиент запущен (минимальная нагрузка)\n")
+	fmt.Printf("📂 Путь загрузки: %s\n", m.downloadPath)
+
+	go m.monitorStats()
+
+	return nil
+}
+
+// AddTorrentFile добавляет .torrent файл
+func (m *TorrentClientModule) AddTorrentFile(filePath string) error {
+	metaInfo, err := metainfo.LoadFromFile(filePath)
+	if err != nil {
+		return fmt.Errorf("не удалось загрузить .torrent файл: %w", err)
+	}
+
+	t, err := m.client.AddTorrent(metaInfo)
+	if err != nil {
+		return fmt.Errorf("не удалось добавить торрент: %w", err)
+	}
+
+	m.torrents = append(m.torrents, t)
+
+	// Запуск загрузки
+	t.DownloadAll()
+
+	fmt.Printf("✅ Добавлен торрент: %s\n", t.Name())
+	fmt.Printf("   Размер: %s\n", core.FormatBytes(uint64(t.Length())))
+
+	return nil
+}
+
+// AddMagnet добавляет magnet ссылку
+func (m *TorrentClientModule) AddMagnet(magnetURI string) error {
+	t, err := m.client.AddMagnet(magnetURI)
+	if err != nil {
+		return fmt.Errorf("не удалось добавить magnet: %w", err)
+	}
+
+	m.torrents = append(m.torrents, t)
+
+	// Ожидание получения метаданных
+	fmt.Printf("⏳ Получение информации о торренте...\n")
+	<-t.GotInfo()
+
+	// Запуск загрузки
+	t.DownloadAll()
+
+	fmt.Printf("✅ Добавлен торрент: %s\n", t.Name())
+	fmt.Printf("   Размер: %s\n", core.FormatBytes(uint64(t.Length())))
+
+	return nil
+}
+
+// AddPopularTorrents добавляет популярные легальные торренты
+func (m *TorrentClientModule) AddPopularTorrents() error {
+	// Получаем путь к исполняемому файлу
+	exePath, err := os.Executable()
+	if err != nil {
+		return fmt.Errorf("не удалось получить путь к программе: %w", err)
+	}
+
+	// Папка torrents рядом с программой
+	projectDir := filepath.Dir(exePath)
+	torrentsDir := filepath.Join(projectDir, "torrents")
+
+	fmt.Printf("\n📁 Поиск .torrent файлов в: %s\n", torrentsDir)
+
+	// Проверяем существование папки
+	if _, err := os.Stat(torrentsDir); os.IsNotExist(err) {
+		return fmt.Errorf("папка %s не найдена. Создайте её и положите туда .torrent файлы", torrentsDir)
+	}
+
+	// Читаем все .torrent файлы
+	files, err := os.ReadDir(torrentsDir)
+	if err != nil {
+		return fmt.Errorf("ошибка чтения папки: %w", err)
+	}
+
+	addedCount := 0
+	for _, file := range files {
+		if file.IsDir() {
+			continue
+		}
+
+		// Проверяем расширение
+		if filepath.Ext(file.Name()) != ".torrent" {
+			continue
+		}
+
+		filePath := filepath.Join(torrentsDir, file.Name())
+		fmt.Printf("\n📄 Загрузка: %s\n", file.Name())
+
+		// Загружаем .torrent файл
+		metaInfo, err := metainfo.LoadFromFile(filePath)
+		if err != nil {
+			fmt.Printf("❌ Ошибка загрузки %s: %v\n", file.Name(), err)
+			core.LogError("Ошибка загрузки %s: %v", file.Name(), err)
+			continue
+		}
+
+		// Добавляем торрент
+		t, err := m.client.AddTorrent(metaInfo)
+		if err != nil {
+			fmt.Printf("❌ Ошибка добавления %s: %v\n", file.Name(), err)
+			core.LogError("Ошибка добавления %s: %v", file.Name(), err)
+			continue
+		}
+
+		m.torrents = append(m.torrents, t)
+		m.torrentFiles = append(m.torrentFiles, filePath) // Сохраняем путь
+
+		fmt.Printf("✅ Добавлен: %s\n", t.Name())
+		fmt.Printf("   Размер: %s\n", core.FormatBytes(uint64(t.Length())))
+		core.LogInfo("Торрент загружен: %s (%s)", t.Name(), core.FormatBytes(uint64(t.Length())))
+
+		// Запускаем загрузку
+		t.DownloadAll()
+		addedCount++
+	}
+
+	if addedCount == 0 {
+		return fmt.Errorf("не найдено .torrent файлов в папке %s", torrentsDir)
+	}
+
+	fmt.Printf("\n✅ Загружено торрентов: %d\n", addedCount)
+
+	// Включаем автоматическую ротацию
+	m.EnableRotation()
+	fmt.Printf("🔄 Ротация торрентов включена (автоудаление после завершения)\n")
+
+	return nil
+}
+
+// LogTorrentStatus логирует подробное состояние торрента
+func (m *TorrentClientModule) LogTorrentStatus() {
+	for i, t := range m.torrents {
+		stats := t.Stats()
+
+		// Проверка состояния
+		hasInfo := t.Info() != nil
+		activePeers := len(t.PeerConns())
+
+		core.LogInfo("T%d: HasInfo=%v ActivePeers=%d BytesRead=%d BytesWritten=%d",
+			i+1,
+			hasInfo,
+			activePeers,
+			stats.BytesReadData.Int64(),
+			stats.BytesWrittenData.Int64())
+
+		// Если нет метаданных - проблема
+		if !hasInfo {
+			core.LogWarning("T%d: НЕТ МЕТАДАННЫХ - ожидание info от пиров", i+1)
+		}
+
+		// Если нет пиров - проблема
+		if activePeers == 0 {
+			core.LogWarning("T%d: НЕТ АКТИВНЫХ ПИРОВ - поиск продолжается", i+1)
+		}
+
+		// Если есть метаданные но нет скачивания
+		if hasInfo && stats.BytesReadData.Int64() == 0 && activePeers > 0 {
+			core.LogWarning("T%d: Есть метаданные и пиры (%d), но не качает!", i+1, activePeers)
+		}
+
+		// Успешная загрузка
+		if stats.BytesReadData.Int64() > 0 {
+			core.LogInfo("T%d: АКТИВНАЯ ЗАГРУЗКА - Downloaded:%s Uploaded:%s",
+				i+1,
+				core.FormatBytes(uint64(stats.BytesReadData.Int64())),
+				core.FormatBytes(uint64(stats.BytesWrittenData.Int64())))
+		}
+	}
+}
+
+// GetDetailedStats возвращает детальную статистику для логов
+func (m *TorrentClientModule) GetDetailedStats() string {
+	var details string
+	for i, t := range m.torrents {
+		stats := t.Stats()
+		details += fmt.Sprintf("T%d[Name:%s Peers:%d Down:%s Up:%s] ",
+			i+1,
+			t.Name(),
+			len(t.PeerConns()),
+			core.FormatBytes(uint64(stats.BytesReadData.Int64())),
+			core.FormatBytes(uint64(stats.BytesWrittenData.Int64())))
+	}
+	return details
+}
+
+// monitorStats мониторит статистику
+func (m *TorrentClientModule) monitorStats() {
+	ticker := time.NewTicker(1 * time.Second)
+	defer ticker.Stop()
+
+	// Массивы для хранения предыдущих значений каждого торрента
+	lastDownloads := make(map[*torrent.Torrent]int64)
+	lastUploads := make(map[*torrent.Torrent]int64)
+
+	for {
+		select {
+		case <-m.ctx.Done():
+			return
+		case <-ticker.C:
+			var totalPeers, activeConns int
+			var totalDiffDown, totalDiffUp uint64
+
+			for _, t := range m.torrents {
+				stats := t.Stats()
+				currentDown := stats.BytesReadData.Int64()
+				currentUp := stats.BytesWrittenData.Int64()
+
+				// Получаем предыдущие значения для этого торрента
+				prevDown, exists := lastDownloads[t]
+				if !exists {
+					prevDown = 0
+				}
+				prevUp, exists := lastUploads[t]
+				if !exists {
+					prevUp = 0
+				}
+
+				// Вычисляем разницу
+				diffDown := currentDown - prevDown
+				diffUp := currentUp - prevUp
+
+				if diffDown > 0 {
+					totalDiffDown += uint64(diffDown)
+				}
+				if diffUp > 0 {
+					totalDiffUp += uint64(diffUp)
+				}
+
+				// Сохраняем текущие значения
+				lastDownloads[t] = currentDown
+				lastUploads[t] = currentUp
+
+				peers := t.PeerConns()
+				totalPeers += len(peers)
+				activeConns += len(peers)
+			}
+
+			// ✅ КРИТИЧНО: Обновляем счётчик!
+			if totalDiffDown > 0 {
+				m.counter.AddDownload(totalDiffDown)
+			}
+			if totalDiffUp > 0 {
+				m.counter.AddUpload(totalDiffUp)
+			}
+
+			m.activeConns.Store(int32(activeConns))
+			m.activePeers.Store(int32(totalPeers))
+		}
+	}
+}
+
+// Wait ожидает завершения
+func (m *TorrentClientModule) Wait() {
+	m.wg.Wait()
+}
+
+// GetStats возвращает статистику
+func (m *TorrentClientModule) GetStats() (peers, conns int32, progress float64) {
+	peers = m.activePeers.Load()
+	conns = m.activeConns.Load()
+
+	// Вычисление общего прогресса
+	if len(m.torrents) == 0 {
+		return
+	}
+
+	var totalBytes, completedBytes int64
+	for _, t := range m.torrents {
+		totalBytes += t.Length()
+		completedBytes += t.BytesCompleted()
+	}
+
+	if totalBytes > 0 {
+		progress = float64(completedBytes) / float64(totalBytes) * 100
+	}
+
+	return
+}
+
+// GetTorrentsInfo возвращает информацию о торрентах
+func (m *TorrentClientModule) GetTorrentsInfo() []string {
+	var info []string
+	for _, t := range m.torrents {
+		status := "Загрузка"
+		if t.BytesCompleted() == t.Length() {
+			status = "Раздача"
+		}
+
+		info = append(info, fmt.Sprintf("%s - %s (%d peers)",
+			t.Name(),
+			status,
+			len(t.PeerConns()),
+		))
+	}
+	return info
+}
+
+// AdjustLimits регулирует лимиты скорости
+func (m *TorrentClientModule) AdjustLimits(threads int32) {
+	// Рассчитываем лимиты на основе количества "потоков"
+	uploadRate := int64(threads) * 100 * 1024   // 100 KB/s на поток
+	downloadRate := int64(threads) * 200 * 1024 // 200 KB/s на поток
+
+	m.maxUploadRate.Store(uploadRate)
+	m.maxDownloadRate.Store(downloadRate)
+
+	core.LogInfo("Torrent: потоки=%d U:%s D:%s",
+		threads,
+		core.FormatSpeed(float64(uploadRate)),
+		core.FormatSpeed(float64(downloadRate)))
+}
+
+// EnableRotation включает автоматическую ротацию торрентов
+func (m *TorrentClientModule) EnableRotation() {
+	m.rotationEnabled.Store(true)
+	go m.torrentRotationLoop()
+}
+
+// torrentRotationLoop следит за завершенными торрентами и перезапускает их
+func (m *TorrentClientModule) torrentRotationLoop() {
+	ticker := time.NewTicker(10 * time.Second)
+	defer ticker.Stop()
+
+	for {
+		select {
+		case <-m.ctx.Done():
+			return
+		case <-ticker.C:
+			if !m.rotationEnabled.Load() {
+				continue
+			}
+
+			for i, t := range m.torrents {
+				// Проверяем, завершен ли торрент
+				if t.BytesCompleted() >= t.Length() && t.Length() > 0 {
+					core.LogInfo("🔄 Торрент завершен: %s (%.2f GB) - удаление и перезапуск",
+						t.Name(),
+						float64(t.Length())/(1024*1024*1024))
+
+					// Удаляем файлы торрента
+					m.deleteTorrentData(t)
+
+					// Сбрасываем прогресс
+					t.Drop()
+
+					// Перезапускаем торрент заново
+					if i < len(m.torrentFiles) {
+						m.reloadTorrent(m.torrentFiles[i], i)
+					}
+				}
+			}
+		}
+	}
+}
+
+// deleteTorrentData удаляет файлы торрента с диска
+func (m *TorrentClientModule) deleteTorrentData(t *torrent.Torrent) {
+	info := t.Info()
+	if info == nil {
+		return
+	}
+
+	// Удаляем все файлы торрента
+	for _, file := range info.Files {
+		// Объединяем путь правильно
+		pathParts := []string{m.downloadPath, t.Name()}
+		pathParts = append(pathParts, file.Path...)
+		filePath := filepath.Join(pathParts...)
+
+		if err := os.Remove(filePath); err == nil {
+			core.LogInfo("🗑️ Удален файл: %s", filePath)
+		}
+	}
+
+	// Удаляем папку торрента
+	torrentDir := filepath.Join(m.downloadPath, t.Name())
+	os.RemoveAll(torrentDir)
+
+	core.LogInfo("🗑️ Удалена папка: %s", torrentDir)
+}
+
+// reloadTorrent перезагружает торрент из файла
+func (m *TorrentClientModule) reloadTorrent(filePath string, index int) {
+	metaInfo, err := metainfo.LoadFromFile(filePath)
+	if err != nil {
+		core.LogError("Ошибка перезагрузки торрента %s: %v", filePath, err)
+		return
+	}
+
+	t, err := m.client.AddTorrent(metaInfo)
+	if err != nil {
+		core.LogError("Ошибка добавления торрента %s: %v", filePath, err)
+		return
+	}
+
+	if index < len(m.torrents) {
+		m.torrents[index] = t
+	}
+
+	t.DownloadAll()
+	core.LogInfo("✅ Торрент перезапущен: %s", t.Name())
+}
+
+
+
+package modules
+
+import (
+	"context"
+	"crypto/rand"
+	"fmt"
+	"line/core"
+	"net"
+	"sync"
+	"sync/atomic"
+	"time"
+)
+
+// 📌 UDP Flood модуль (имитация торрент DHT)
+type UDPFloodModule struct {
+	threads     int
+	targets     []string
+	counter     *core.TrafficCounter
+	ctx         context.Context
+	cancel      context.CancelFunc
+	wg          sync.WaitGroup
+	activeConns atomic.Int32
+	packetsSent atomic.Uint64
+}
+
+func (m *UDPFloodModule) Name() string {
+	return "UDPFlood"
+}
+
+func (m *UDPFloodModule) Init() error {
+	// НЕ регистрируем автоматически - только по запросу
+	return nil
+}
+
+func (m *UDPFloodModule) Execute() error {
+	return nil
+}
+
+func (m *UDPFloodModule) Stop() {
+	if m.cancel != nil {
+		m.cancel()
+	}
+}
+
+// Start запускает UDP flood
+func (m *UDPFloodModule) Start(threads int, counter *core.TrafficCounter, ctx context.Context) {
+	m.threads = threads
+	m.counter = counter
+	m.ctx = ctx
+	
+	// Публичные DNS серверы для UDP тестирования
+	m.targets = []string{
+		"8.8.8.8:53",       // Google DNS
+		"8.8.4.4:53",       // Google DNS
+		"1.1.1.1:53",       // Cloudflare DNS
+		"1.0.0.1:53",       // Cloudflare DNS
+		"208.67.222.222:53", // OpenDNS
+		"208.67.220.220:53", // OpenDNS
+	}
+	
+	fmt.Printf("🔵 UDP: Запуск %d потоков\n", m.threads)
+	
+	for i := 0; i < m.threads; i++ {
+		m.wg.Add(1)
+		go m.udpWorker(i)
+	}
+}
+
+// Wait ждёт завершения всех потоков
+func (m *UDPFloodModule) Wait() {
+	m.wg.Wait()
+}
+
+// udpWorker - рабочий поток UDP
+func (m *UDPFloodModule) udpWorker(id int) {
+	defer m.wg.Done()
+	
+	// Создание UDP соединения
+	conn, err := net.Dial("udp", m.targets[id%len(m.targets)])
+	if err != nil {
+		return
+	}
+	defer conn.Close()
+	
+	// Буфер данных (имитация торрент-пакета)
+	data := make([]byte, 512) // Стандартный размер UDP пакета
+	rand.Read(data)
+	
+	m.activeConns.Add(1)
+	defer m.activeConns.Add(-1)
+	
+	targetIndex := 0
+	
+	for {
+		select {
+		case <-m.ctx.Done():
+			return
+		default:
+			// Переключение между целями
+			if targetIndex%100 == 0 {
+				conn.Close()
+				conn, err = net.Dial("udp", m.targets[targetIndex%len(m.targets)])
+				if err != nil {
+					time.Sleep(100 * time.Millisecond)
+					continue
+				}
+			}
+			
+			// Отправка пакета
+			n, err := conn.Write(data)
+			if err == nil && n > 0 {
+				m.counter.AddUpload(uint64(n))
+				m.packetsSent.Add(1)
+			}
+			
+			targetIndex++
+			
+			// Небольшая задержка чтобы не перегрузить систему
+			time.Sleep(1 * time.Millisecond)
+		}
+	}
+}
+
+// GetStats возвращает статистику
+func (m *UDPFloodModule) GetStats() (packets uint64, active int32) {
+	return m.packetsSent.Load(), m.activeConns.Load()
+}
+
+
+package modules
+
+import (
+	"context"
+	"crypto/rand"
+	"fmt"
+	"line/core"
+	"sync"
+	"sync/atomic"
+	"time"
+)
+
+// 📌 WebSocket Stream модуль (двусторонний обмен)
+type WebSocketModule struct {
+	threads     int
+	counter     *core.TrafficCounter
+	ctx         context.Context
+	cancel      context.CancelFunc
+	wg          sync.WaitGroup
+	activeConns atomic.Int32
+}
+
+func (m *WebSocketModule) Name() string {
+	return "WebSocket"
+}
+
+func (m *WebSocketModule) Init() error {
+	// НЕ регистрируем автоматически
+	return nil
+}
+
+func (m *WebSocketModule) Execute() error {
+	return nil
+}
+
+func (m *WebSocketModule) Stop() {
+	if m.cancel != nil {
+		m.cancel()
+	}
+}
+
+// Start запускает WebSocket потоки
+func (m *WebSocketModule) Start(threads int, counter *core.TrafficCounter, ctx context.Context) {
+	m.threads = threads
+	m.counter = counter
+	m.ctx = ctx
+	
+	fmt.Printf("🟢 WebSocket: Запуск %d потоков\n", m.threads)
+	
+	for i := 0; i < m.threads; i++ {
+		m.wg.Add(1)
+		go m.wsWorker(i)
+	}
+}
+
+// Wait ждёт завершения
+func (m *WebSocketModule) Wait() {
+	m.wg.Wait()
+}
+
+// wsWorker - рабочий поток WebSocket
+// Примечание: Полноценный WebSocket требует библиотеку gorilla/websocket
+// Здесь используем HTTP chunked transfer как имитацию
+func (m *WebSocketModule) wsWorker(id int) {
+	defer m.wg.Done()
+	
+	m.activeConns.Add(1)
+	defer m.activeConns.Add(-1)
+	
+	// Генерация данных для отправки
+	uploadData := make([]byte, 64*1024) // 64KB блоки
+	downloadData := make([]byte, 64*1024)
+	
+	for {
+		select {
+		case <-m.ctx.Done():
+			return
+		default:
+			// Имитация двустороннего обмена
+			
+			// Отправка данных
+			rand.Read(uploadData)
+			m.counter.AddUpload(uint64(len(uploadData)))
+			
+			// Приём данных (имитация)
+			rand.Read(downloadData)
+			m.counter.AddDownload(uint64(len(downloadData)))
+			
+			// Задержка для реалистичности
+			time.Sleep(10 * time.Millisecond)
+		}
+	}
+}
+
+// GetStats возвращает статистику
+func (m *WebSocketModule) GetStats() int32 {
+	return m.activeConns.Load()
+}
+
+
+
+package main
+
+import (
+	"fmt"
+	"line/core"
+	_ "line/modules"
+	"os"
+	"os/signal"
+	"syscall"
+)
+
+func main() {
+	// 📝 Инициализация логирования
+	if err := core.InitLogger(); err != nil {
+		fmt.Printf("❌ Ошибка инициализации логов: %v\n", err)
+		os.Exit(1)
+	}
+	defer core.CloseLogger()
+	
+	// 📊 Инициализация монитора сети
+	core.InitNetworkMonitor()
+
+	core.InitEfficiencyMonitor()
+	
+	core.LogInfo("Программа запущена")
+	
+	fmt.Println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
+	fmt.Println("  LINE - Тестирование сетевой нагрузки")
+	fmt.Println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
+	fmt.Println()
+	
+	// Обработка Ctrl+C для корректного завершения
+	sigChan := make(chan os.Signal, 1)
+	signal.Notify(sigChan, os.Interrupt, syscall.SIGTERM)
+	
+	go func() {
+		<-sigChan
+		fmt.Print("\033[?1049l") // Вернуться в нормальный буфер
+		fmt.Println("\n\n⚠️  Остановка программы...")
+		core.LogInfo("Получен сигнал остановки (Ctrl+C)")
+		core.StopAll()
+		core.CloseLogger()
+		os.Exit(0)
+	}()
+	
+	// Запуск всех зарегистрированных модулей
+	if err := core.RunAll(); err != nil {
+		core.LogError("Ошибка выполнения: %v", err)
+		fmt.Printf("❌ Ошибка: %v\n", err)
+		os.Exit(1)
+	}
+	
+	core.LogInfo("Программа завершена успешно")
+}

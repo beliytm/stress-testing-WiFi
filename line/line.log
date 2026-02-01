@@ -1,0 +1,1080 @@
+═══════════════════════════════════════════════
+LINE - Network Load Generator
+Запуск: 2025-11-26 15:47:38
+═══════════════════════════════════════════════
+
+[15:47:38][INFO] Программа запущена
+[15:47:44][INFO] 🔥 АГРЕССИВНЫЙ РЕЖИМ: запуск 2000 потоков
+[15:47:44][INFO] 🚀 Старт burst потоков: 1200
+[15:47:44][DEBUG] Burst Worker 1: старт
+[15:47:44][DEBUG] Burst Worker 2: старт
+[15:47:44][INFO]    → Burst: запущено 50/1200 потоков
+[15:47:44][DEBUG] Burst Worker 3: старт
+[15:47:44][DEBUG] Burst Worker 4: старт
+[15:47:44][INFO]    → Burst: запущено 100/1200 потоков
+[15:47:44][DEBUG] Burst Worker 100: старт
+[15:47:44][INFO]    → Burst: запущено 150/1200 потоков
+[15:47:45][INFO]    → Burst: запущено 200/1200 потоков
+[15:47:45][DEBUG] Burst Worker 200: старт
+[15:47:45][INFO]    → Burst: запущено 250/1200 потоков
+[15:47:45][INFO]    → Burst: запущено 300/1200 потоков
+[15:47:45][DEBUG] Burst Worker 300: старт
+[15:47:45][INFO]    → Burst: запущено 350/1200 потоков
+[15:47:45][INFO]    → Burst: запущено 400/1200 потоков
+[15:47:45][DEBUG] Burst Worker 400: старт
+[15:47:45][INFO]    → Burst: запущено 450/1200 потоков
+[15:47:45][INFO]    → Burst: запущено 500/1200 потоков
+[15:47:45][DEBUG] Burst Worker 500: старт
+[15:47:45][INFO]    → Burst: запущено 550/1200 потоков
+[15:47:45][INFO]    → Burst: запущено 600/1200 потоков
+[15:47:45][DEBUG] Burst Worker 600: старт
+[15:47:45][INFO]    → Burst: запущено 650/1200 потоков
+[15:47:45][INFO]    → Burst: запущено 700/1200 потоков
+[15:47:45][DEBUG] Burst Worker 700: старт
+[15:47:45][INFO]    → Burst: запущено 750/1200 потоков
+[15:47:45][INFO]    → Burst: запущено 800/1200 потоков
+[15:47:45][DEBUG] Burst Worker 800: старт
+[15:47:45][INFO]    → Burst: запущено 850/1200 потоков
+[15:47:45][INFO]    → Burst: запущено 900/1200 потоков
+[15:47:45][DEBUG] Burst Worker 900: старт
+[15:47:45][INFO]    → Burst: запущено 950/1200 потоков
+[15:47:45][INFO]    → Burst: запущено 1000/1200 потоков
+[15:47:45][DEBUG] Burst Worker 1000: старт
+[15:47:45][INFO]    → Burst: запущено 1050/1200 потоков
+[15:47:45][INFO]    → Burst: запущено 1100/1200 потоков
+[15:47:45][DEBUG] Burst Worker 1100: старт
+[15:47:45][INFO]    → Burst: запущено 1150/1200 потоков
+[15:47:45][DEBUG] Burst Worker 1: успешный запрос #1
+[15:47:45][INFO]    → Burst: запущено 1200/1200 потоков
+[15:47:45][DEBUG] Burst Worker 1200: старт
+[15:47:45][INFO] ✅ Burst потоки запущены: 1200
+[15:47:45][INFO] 🚀 Старт stream потоков: 800
+[15:47:45][INFO]    → Stream: запущено 50/800 потоков
+[15:47:45][DEBUG] Stream Worker 1250: старт
+[15:47:45][INFO]    → Stream: запущено 100/800 потоков
+[15:47:45][DEBUG] Stream Worker 1300: старт
+[15:47:45][INFO]    → Stream: запущено 150/800 потоков
+[15:47:45][DEBUG] Stream Worker 1350: старт
+[15:47:45][INFO]    → Stream: запущено 200/800 потоков
+[15:47:45][DEBUG] Stream Worker 1400: старт
+[15:47:45][INFO]    → Stream: запущено 250/800 потоков
+[15:47:45][DEBUG] Stream Worker 1450: старт
+[15:47:45][INFO]    → Stream: запущено 300/800 потоков
+[15:47:45][DEBUG] Stream Worker 1500: старт
+[15:47:45][INFO]    → Stream: запущено 350/800 потоков
+[15:47:45][DEBUG] Stream Worker 1550: старт
+[15:47:45][INFO]    → Stream: запущено 400/800 потоков
+[15:47:45][DEBUG] Stream Worker 1600: старт
+[15:47:45][INFO]    → Stream: запущено 450/800 потоков
+[15:47:45][DEBUG] Stream Worker 1650: старт
+[15:47:45][INFO]    → Stream: запущено 500/800 потоков
+[15:47:45][DEBUG] Stream Worker 1700: старт
+[15:47:45][INFO] ➕ Добавление потоков: +300 (burst:180 stream:120)
+[15:47:45][INFO] ✅ Добавлено: 300 потоков. Теперь: 2000 (burst:1380 stream:620)
+[15:47:45][INFO]    → Stream: запущено 550/800 потоков
+[15:47:45][DEBUG] Stream Worker 1900: старт
+[15:47:45][DEBUG] Stream Worker 2050: старт
+[15:47:45][DEBUG] Stream Worker 2000: старт
+[15:47:45][DEBUG] Stream Worker 1950: старт
+[15:47:45][DEBUG] Burst Worker 1800: старт
+[15:47:45][INFO]    → Stream: запущено 600/800 потоков
+[15:47:45][DEBUG] Stream Worker 2100: старт
+[15:47:45][INFO]    → Stream: запущено 650/800 потоков
+[15:47:45][DEBUG] Stream Worker 2150: старт
+[15:47:45][INFO]    → Stream: запущено 700/800 потоков
+[15:47:45][DEBUG] Stream Worker 2200: старт
+[15:47:45][INFO]    → Stream: запущено 750/800 потоков
+[15:47:45][DEBUG] Stream Worker 2250: старт
+[15:47:45][INFO]    → Stream: запущено 800/800 потоков
+[15:47:45][DEBUG] Stream Worker 2300: старт
+[15:47:45][INFO] ✅ Все 2000 потоков запущены
+[15:47:45][DEBUG] Burst Worker 1: успешный запрос #2
+[15:47:45][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:45][DEBUG] ⚡ За секунду: 15.70 MB/s, 701 req, avg 22.93 KB/req
+[15:47:46][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:46][DEBUG] Worker 1: соединение заняло 1.03s
+[15:47:46][DEBUG] Burst Worker 1: успешный запрос #3
+[15:47:46][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:46][DEBUG] ⚡ За секунду: 49.75 MB/s, 556 req, avg 91.62 KB/req
+[15:47:47][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:47][DEBUG] ⚡ За секунду: 68.56 MB/s, 494 req, avg 142.11 KB/req
+[15:47:47][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:48][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:48][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:48][DEBUG] ⚡ За секунду: 71.90 MB/s, 342 req, avg 215.27 KB/req
+[15:47:49][DEBUG] Worker 1: соединение заняло 2.37s
+[15:47:49][DEBUG] Burst Worker 1: успешный запрос #4
+[15:47:49][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:49][INFO] 📊 ДЕТАЛЬНАЯ СТАТИСТИКА:
+[15:47:49][INFO]    Запросов за 5с: 4255 (успешно: 2926, ошибки: 10)
+[15:47:49][DEBUG] ⚡ За секунду: 62.96 MB/s, 279 req, avg 231.08 KB/req
+[15:47:49][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:49][INFO]    Всего: Total=4255 Success=2926 (68.8%) Failed=10
+[15:47:49][INFO]    Ошибки: Timeout=10 ConnError=6 ReadError=0
+[15:47:49][WARN] Worker 2: ошибка чтения после 798.71 KB
+[15:47:49][WARN] Worker 3: ошибка чтения после 767.75 KB
+[15:47:49][INFO]    🔥 РЕАЛЬНЫЕ Worker'ы: Burst=1380 Stream=920 ВСЕГО=2300
+[15:47:49][DEBUG] Burst Worker 2: успешный запрос #1
+[15:47:49][INFO]    Соединения: Active=1279 Waiting=1020 FailedConn=10
+[15:47:49][WARN] ⚠️ МНОГО ПОТОКОВ ЖДУТ СОЕДИНЕНИЯ: 1021 (это 44%)
+[15:47:49][WARN] 💡 РЕШЕНИЕ: Увеличить MaxConnsPerHost или добавить URL
+[15:47:50][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:50][DEBUG] Worker 1: соединение заняло 1.47s
+[15:47:50][DEBUG] Burst Worker 1: успешный запрос #5
+[15:47:50][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:50][DEBUG] ⚡ За секунду: 41.89 MB/s, 1085 req, avg 39.53 KB/req
+[15:47:51][DEBUG] Worker 2: соединение заняло 1.24s
+[15:47:51][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:51][DEBUG] Worker 1: соединение заняло 1.11s
+[15:47:51][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:51][DEBUG] ⚡ За секунду: 64.39 MB/s, 517 req, avg 127.53 KB/req
+[15:47:52][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:52][DEBUG] ⚡ За секунду: 56.73 MB/s, 252 req, avg 230.51 KB/req
+[15:47:52][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:53][DEBUG] Worker 1: соединение заняло 1.16s
+[15:47:53][DEBUG] Stream Worker 1380: загружено 227.42 KB
+[15:47:53][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:53][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:53][DEBUG] ⚡ За секунду: 80.14 MB/s, 567 req, avg 144.74 KB/req
+[15:47:54][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:54][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:54][DEBUG] ⚡ За секунду: 76.65 MB/s, 338 req, avg 232.23 KB/req
+[15:47:54][INFO] 📊 ДЕТАЛЬНАЯ СТАТИСТИКА:
+[15:47:54][INFO]    Запросов за 5с: 2837 (успешно: 2761, ошибки: 107)
+[15:47:54][INFO]    Всего: Total=7092 Success=5687 (80.2%) Failed=117
+[15:47:54][INFO]    Ошибки: Timeout=113 ConnError=90 ReadError=769
+[15:47:54][INFO]    🔥 РЕАЛЬНЫЕ Worker'ы: Burst=1380 Stream=920 ВСЕГО=2300
+[15:47:54][INFO]    Соединения: Active=1389 Waiting=911 FailedConn=128
+[15:47:54][WARN] ⚠️ МНОГО ПОТОКОВ ЖДУТ СОЕДИНЕНИЯ: 937 (это 41%)
+[15:47:54][WARN] 💡 РЕШЕНИЕ: Увеличить MaxConnsPerHost или добавить URL
+[15:47:54][WARN] Worker 2: ошибка чтения после 148.24 KB
+[15:47:54][DEBUG] Burst Worker 2: успешный запрос #2
+[15:47:55][DEBUG] Worker 1: соединение заняло 1.35s
+[15:47:55][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:55][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:55][DEBUG] ⚡ За секунду: 58.32 MB/s, 970 req, avg 61.57 KB/req
+[15:47:56][DEBUG] Worker 2: соединение заняло 1.24s
+[15:47:56][DEBUG] Worker 1: соединение заняло 1.11s
+[15:47:56][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:56][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:56][DEBUG] ⚡ За секунду: 67.15 MB/s, 478 req, avg 143.86 KB/req
+[15:47:57][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:57][DEBUG] Worker 1: соединение заняло 1.14s
+[15:47:57][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:57][DEBUG] ⚡ За секунду: 64.96 MB/s, 381 req, avg 174.59 KB/req
+[15:47:58][DEBUG] Stream Worker 1380: загружено 404.18 KB
+[15:47:58][WARN] Worker 3: TIMEOUT после 5.00s
+[15:47:58][WARN] Worker 3: медленное соединение 5.00s
+[15:47:58][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:58][DEBUG] ⚡ За секунду: 76.26 MB/s, 323 req, avg 241.75 KB/req
+[15:47:58][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:59][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:59][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:47:59][DEBUG] ⚡ За секунду: 69.06 MB/s, 178 req, avg 397.31 KB/req
+[15:47:59][INFO] 📊 ДЕТАЛЬНАЯ СТАТИСТИКА:
+[15:47:59][INFO]    Запросов за 5с: 2603 (успешно: 2330, ошибки: 274)
+[15:47:59][INFO]    Всего: Total=9695 Success=8017 (82.7%) Failed=391
+[15:47:59][INFO]    Ошибки: Timeout=387 ConnError=364 ReadError=1342
+[15:47:59][INFO]    🔥 РЕАЛЬНЫЕ Worker'ы: Burst=1380 Stream=920 ВСЕГО=2300
+[15:47:59][INFO]    Соединения: Active=1650 Waiting=650 FailedConn=391
+[15:47:59][WARN] ⚠️ МНОГО ПОТОКОВ ЖДУТ СОЕДИНЕНИЯ: 673 (это 29%)
+[15:47:59][WARN] 💡 РЕШЕНИЕ: Увеличить MaxConnsPerHost или добавить URL
+[15:47:59][WARN] Worker 2: ошибка чтения после 207.63 KB
+[15:47:59][DEBUG] Burst Worker 2: успешный запрос #3
+[15:48:00][WARN] Burst Worker 1067: 3 ошибки подряд (тип: slow_connection)
+[15:48:00][WARN] Burst Worker 1048: 3 ошибки подряд (тип: slow_connection)
+[15:48:00][WARN] Burst Worker 1108: 3 ошибки подряд (тип: slow_connection)
+[15:48:00][WARN] Burst Worker 1046: 3 ошибки подряд (тип: slow_connection)
+[15:48:00][WARN] Burst Worker 1167: 3 ошибки подряд (тип: slow_connection)
+[15:48:00][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:00][WARN] Burst Worker 1709: 3 ошибки подряд (тип: slow_connection)
+[15:48:00][WARN] Burst Worker 1743: 3 ошибки подряд (тип: slow_connection)
+[15:48:00][WARN] Burst Worker 1786: 3 ошибки подряд (тип: slow_connection)
+[15:48:00][WARN] Burst Worker 1788: 3 ошибки подряд (тип: slow_connection)
+[15:48:00][WARN] Burst Worker 1749: 3 ошибки подряд (тип: slow_connection)
+[15:48:00][WARN] Burst Worker 1833: 3 ошибки подряд (тип: slow_connection)
+[15:48:00][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:00][DEBUG] ⚡ За секунду: 45.39 MB/s, 877 req, avg 53.00 KB/req
+[15:48:01][WARN] Burst Worker 969: 3 ошибки подряд (тип: slow_connection)
+[15:48:01][WARN] Burst Worker 1766: 3 ошибки подряд (тип: slow_connection)
+[15:48:01][WARN] Worker 1: ошибка чтения после 74.71 KB
+[15:48:01][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:01][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:01][DEBUG] ⚡ За секунду: 67.11 MB/s, 366 req, avg 187.75 KB/req
+[15:48:02][DEBUG] Worker 2: соединение заняло 2.34s
+[15:48:02][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:02][DEBUG] Worker 1: соединение заняло 1.20s
+[15:48:02][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:02][DEBUG] ⚡ За секунду: 55.29 MB/s, 279 req, avg 202.94 KB/req
+[15:48:03][WARN] Worker 3: TIMEOUT после 5.00s
+[15:48:03][WARN] Worker 3: медленное соединение 5.00s
+[15:48:03][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:03][DEBUG] Stream Worker 1380: загружено 507.41 KB
+[15:48:03][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:03][DEBUG] ⚡ За секунду: 57.03 MB/s, 290 req, avg 201.36 KB/req
+[15:48:04][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:04][INFO] 📊 ДЕТАЛЬНАЯ СТАТИСТИКА:
+[15:48:04][INFO]    Запросов за 5с: 1923 (успешно: 2035, ошибки: 192)
+[15:48:04][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:04][DEBUG] ⚡ За секунду: 83.16 MB/s, 223 req, avg 381.87 KB/req
+[15:48:04][INFO]    Всего: Total=11618 Success=10052 (86.5%) Failed=583
+[15:48:04][INFO]    Ошибки: Timeout=578 ConnError=553 ReadError=2248
+[15:48:04][INFO]    🔥 РЕАЛЬНЫЕ Worker'ы: Burst=1380 Stream=920 ВСЕГО=2300
+[15:48:04][INFO]    Соединения: Active=1542 Waiting=758 FailedConn=584
+[15:48:04][WARN] ⚠️ МНОГО ПОТОКОВ ЖДУТ СОЕДИНЕНИЯ: 758 (это 33%)
+[15:48:04][WARN] 💡 РЕШЕНИЕ: Увеличить MaxConnsPerHost или добавить URL
+[15:48:04][WARN] Burst Worker 148: 3 ошибки подряд (тип: slow_connection)
+[15:48:04][WARN] Worker 2: ошибка чтения после 63.39 KB
+[15:48:05][DEBUG] Burst Worker 2: успешный запрос #4
+[15:48:05][WARN] Burst Worker 497: 3 ошибки подряд (тип: slow_connection)
+[15:48:05][WARN] Burst Worker 767: 3 ошибки подряд (тип: slow_connection)
+[15:48:05][WARN] Burst Worker 826: 3 ошибки подряд (тип: slow_connection)
+[15:48:05][WARN] Burst Worker 943: 3 ошибки подряд (тип: slow_connection)
+[15:48:05][WARN] Burst Worker 959: 3 ошибки подряд (тип: slow_connection)
+[15:48:05][WARN] Burst Worker 1169: 3 ошибки подряд (тип: slow_connection)
+[15:48:05][WARN] Burst Worker 1178: 3 ошибки подряд (тип: slow_connection)
+[15:48:05][WARN] Burst Worker 1029: 3 ошибки подряд (тип: slow_connection)
+[15:48:05][WARN] Burst Worker 849: 3 ошибки подряд (тип: slow_connection)
+[15:48:05][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:05][WARN] Burst Worker 1716: 3 ошибки подряд (тип: slow_connection)
+[15:48:05][WARN] Burst Worker 1748: 3 ошибки подряд (тип: slow_connection)
+[15:48:05][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:05][DEBUG] ⚡ За секунду: 42.86 MB/s, 783 req, avg 56.05 KB/req
+[15:48:06][DEBUG] Worker 2: соединение заняло 1.11s
+[15:48:06][WARN] Worker 1: ошибка чтения после 83.19 KB
+[15:48:06][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:06][DEBUG] ⚡ За секунду: 68.56 MB/s, 349 req, avg 201.16 KB/req
+[15:48:06][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:07][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:07][DEBUG] Worker 1: соединение заняло 1.08s
+[15:48:07][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:07][DEBUG] ⚡ За секунду: 65.28 MB/s, 297 req, avg 225.08 KB/req
+[15:48:08][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:08][WARN] Worker 3: ошибка чтения после 95.75 KB
+[15:48:08][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:08][DEBUG] ⚡ За секунду: 54.76 MB/s, 254 req, avg 220.76 KB/req
+[15:48:09][DEBUG] Stream Worker 1380: загружено 597.91 KB
+[15:48:09][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:09][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:09][INFO] 📊 ДЕТАЛЬНАЯ СТАТИСТИКА:
+[15:48:09][INFO]    Запросов за 5с: 1937 (успешно: 1788, ошибки: 271)
+[15:48:09][DEBUG] ⚡ За секунду: 58.33 MB/s, 105 req, avg 568.90 KB/req
+[15:48:09][INFO]    Всего: Total=13555 Success=11840 (87.3%) Failed=854
+[15:48:09][INFO]    Ошибки: Timeout=849 ConnError=823 ReadError=3087
+[15:48:09][INFO]    🔥 РЕАЛЬНЫЕ Worker'ы: Burst=1380 Stream=920 ВСЕГО=2300
+[15:48:09][INFO]    Соединения: Active=1695 Waiting=605 FailedConn=858
+[15:48:09][WARN] ⚠️ МНОГО ПОТОКОВ ЖДУТ СОЕДИНЕНИЯ: 628 (это 27%)
+[15:48:09][WARN] 💡 РЕШЕНИЕ: Увеличить MaxConnsPerHost или добавить URL
+[15:48:10][WARN] Worker 2: ошибка чтения после 207.63 KB
+[15:48:10][DEBUG] Burst Worker 2: успешный запрос #5
+[15:48:10][WARN] Burst Worker 1139: 3 ошибки подряд (тип: slow_connection)
+[15:48:10][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:10][WARN] Burst Worker 1737: 3 ошибки подряд (тип: slow_connection)
+[15:48:10][WARN] Burst Worker 1753: 3 ошибки подряд (тип: slow_connection)
+[15:48:10][WARN] Burst Worker 1827: 3 ошибки подряд (тип: slow_connection)
+[15:48:10][WARN] Burst Worker 1778: 3 ошибки подряд (тип: slow_connection)
+[15:48:10][WARN] Burst Worker 1799: 3 ошибки подряд (тип: slow_connection)
+[15:48:10][WARN] Burst Worker 695: 3 ошибки подряд (тип: slow_connection)
+[15:48:10][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:10][DEBUG] ⚡ За секунду: 44.21 MB/s, 736 req, avg 61.50 KB/req
+[15:48:11][DEBUG] Worker 2: соединение заняло 1.21s
+[15:48:11][WARN] Burst Worker 585: 3 ошибки подряд (тип: slow_connection)
+[15:48:11][WARN] Burst Worker 1135: 3 ошибки подряд (тип: slow_connection)
+[15:48:11][WARN] Worker 1: ошибка чтения после 115.71 KB
+[15:48:11][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:11][WARN] Burst Worker 1865: 3 ошибки подряд (тип: slow_connection)
+[15:48:11][DEBUG] ⚡ За секунду: 61.12 MB/s, 178 req, avg 351.63 KB/req
+[15:48:11][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:12][WARN] Worker 4: TIMEOUT после 5.00s
+[15:48:12][WARN] Worker 4: медленное соединение 5.00s
+[15:48:12][DEBUG] Worker 1: соединение заняло 1.06s
+[15:48:12][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:12][WARN] Burst Worker 225: 3 ошибки подряд (тип: slow_connection)
+[15:48:12][WARN] Burst Worker 1745: 3 ошибки подряд (тип: slow_connection)
+[15:48:12][WARN] Burst Worker 1145: 3 ошибки подряд (тип: slow_connection)
+[15:48:12][WARN] Burst Worker 1137: 3 ошибки подряд (тип: slow_connection)
+[15:48:12][WARN] Burst Worker 1146: 3 ошибки подряд (тип: slow_connection)
+[15:48:12][DEBUG] ⚡ За секунду: 62.18 MB/s, 128 req, avg 497.48 KB/req
+[15:48:12][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:13][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:13][WARN] Worker 3: ошибка чтения после 31.75 KB
+[15:48:13][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:13][DEBUG] ⚡ За секунду: 63.68 MB/s, 156 req, avg 418.03 KB/req
+[15:48:14][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:14][DEBUG] Stream Worker 1380: загружено 679.92 KB
+[15:48:14][INFO] 📊 ДЕТАЛЬНАЯ СТАТИСТИКА:
+[15:48:14][INFO]    Запросов за 5с: 1388 (успешно: 1273, ошибки: 195)
+[15:48:14][DEBUG] ⚡ За секунду: 67.09 MB/s, 75 req, avg 916.02 KB/req
+[15:48:14][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:14][INFO]    Всего: Total=14943 Success=13113 (87.8%) Failed=1049
+[15:48:14][INFO]    Ошибки: Timeout=1044 ConnError=1018 ReadError=4167
+[15:48:14][INFO]    🔥 РЕАЛЬНЫЕ Worker'ы: Burst=1380 Stream=920 ВСЕГО=2300
+[15:48:14][INFO]    Соединения: Active=1781 Waiting=519 FailedConn=1052
+[15:48:15][WARN] Worker 2: ошибка чтения после 187.83 KB
+[15:48:15][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:15][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:15][DEBUG] ⚡ За секунду: 25.70 MB/s, 739 req, avg 35.62 KB/req
+[15:48:16][WARN] Worker 1: ошибка чтения после 244.39 KB
+[15:48:16][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:16][DEBUG] Worker 2: соединение заняло 1.49s
+[15:48:16][WARN] Burst Worker 865: 3 ошибки подряд (тип: slow_connection)
+[15:48:16][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:16][DEBUG] ⚡ За секунду: 31.59 MB/s, 142 req, avg 227.82 KB/req
+[15:48:17][WARN] Worker 4: TIMEOUT после 5.00s
+[15:48:17][WARN] Worker 4: медленное соединение 5.00s
+[15:48:17][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:17][WARN] Burst Worker 1775: 3 ошибки подряд (тип: slow_connection)
+[15:48:17][WARN] Burst Worker 1808: 3 ошибки подряд (тип: slow_connection)
+[15:48:17][DEBUG] ⚡ За секунду: 20.77 MB/s, 111 req, avg 191.59 KB/req
+[15:48:17][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:18][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:18][WARN] Worker 3: TIMEOUT после 5.00s
+[15:48:18][WARN] Worker 3: медленное соединение 5.00s
+[15:48:18][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:18][DEBUG] ⚡ За секунду: 27.95 MB/s, 105 req, avg 272.61 KB/req
+[15:48:19][WARN] Burst Worker 409: 3 ошибки подряд (тип: timeout)
+[15:48:19][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:19][WARN] Burst Worker 464: 3 ошибки подряд (тип: slow_connection)
+[15:48:19][WARN] Burst Worker 624: 3 ошибки подряд (тип: timeout)
+[15:48:19][WARN] Burst Worker 548: 3 ошибки подряд (тип: timeout)
+[15:48:19][WARN] Burst Worker 965: 3 ошибки подряд (тип: timeout)
+[15:48:19][WARN] Burst Worker 365: 3 ошибки подряд (тип: timeout)
+[15:48:19][WARN] Burst Worker 1739: 3 ошибки подряд (тип: timeout)
+[15:48:19][INFO] 📊 ДЕТАЛЬНАЯ СТАТИСТИКА:
+[15:48:19][INFO]    Запросов за 5с: 1436 (успешно: 1503, ошибки: 409)
+[15:48:19][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:19][DEBUG] ⚡ За секунду: 38.59 MB/s, 36 req, avg 1.07 MB/req
+[15:48:19][INFO]    Всего: Total=16379 Success=14616 (89.2%) Failed=1458
+[15:48:19][INFO]    Ошибки: Timeout=1422 ConnError=1340 ReadError=6192
+[15:48:19][INFO]    🔥 РЕАЛЬНЫЕ Worker'ы: Burst=1380 Stream=920 ВСЕГО=2300
+[15:48:19][INFO]    Соединения: Active=842 Waiting=1458 FailedConn=1471
+[15:48:19][WARN] ⚠️ МНОГО ПОТОКОВ ЖДУТ СОЕДИНЕНИЯ: 1458 (это 63%)
+[15:48:19][WARN] 💡 РЕШЕНИЕ: Увеличить MaxConnsPerHost или добавить URL
+[15:48:20][WARN] Worker 2: ошибка чтения после 60.57 KB
+[15:48:20][WARN] Burst Worker 858: 3 ошибки подряд (тип: slow_connection)
+[15:48:20][WARN] Burst Worker 1063: 3 ошибки подряд (тип: slow_connection)
+[15:48:20][WARN] Burst Worker 615: 3 ошибки подряд (тип: slow_connection)
+[15:48:20][WARN] Burst Worker 414: 3 ошибки подряд (тип: timeout)
+[15:48:20][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:20][WARN] Burst Worker 144: 3 ошибки подряд (тип: timeout)
+[15:48:20][WARN] Burst Worker 23: 3 ошибки подряд (тип: timeout)
+[15:48:20][WARN] Burst Worker 1823: 3 ошибки подряд (тип: slow_connection)
+[15:48:20][WARN] Burst Worker 1829: 3 ошибки подряд (тип: slow_connection)
+[15:48:20][WARN] Burst Worker 647: 3 ошибки подряд (тип: timeout)
+[15:48:20][WARN] Burst Worker 394: 3 ошибки подряд (тип: slow_connection)
+[15:48:20][WARN] Burst Worker 788: 3 ошибки подряд (тип: slow_connection)
+[15:48:20][WARN] Burst Worker 534: 3 ошибки подряд (тип: timeout)
+[15:48:20][WARN] Burst Worker 1164: 3 ошибки подряд (тип: slow_connection)
+[15:48:20][DEBUG] ⚡ За секунду: 39.65 MB/s, 456 req, avg 89.04 KB/req
+[15:48:20][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:21][DEBUG] Worker 2: соединение заняло 1.06s
+[15:48:21][WARN] Burst Worker 1053: 3 ошибки подряд (тип: timeout)
+[15:48:21][WARN] Burst Worker 1863: 3 ошибки подряд (тип: timeout)
+[15:48:21][WARN] Worker 1: ошибка чтения после 186.42 KB
+[15:48:21][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:21][WARN] Burst Worker 694: 3 ошибки подряд (тип: slow_connection)
+[15:48:21][WARN] Burst Worker 249: 3 ошибки подряд (тип: slow_connection)
+[15:48:21][WARN] Burst Worker 34: 3 ошибки подряд (тип: timeout)
+[15:48:21][WARN] Burst Worker 808: 3 ошибки подряд (тип: slow_connection)
+[15:48:21][WARN] Burst Worker 1755: 3 ошибки подряд (тип: slow_connection)
+[15:48:21][WARN] Burst Worker 103: 3 ошибки подряд (тип: timeout)
+[15:48:21][DEBUG] ⚡ За секунду: 55.00 MB/s, 129 req, avg 436.57 KB/req
+[15:48:21][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:22][WARN] Burst Worker 226: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 605: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 104: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 499: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 969: 3 ошибки подряд (тип: slow_connection)
+[15:48:22][WARN] Burst Worker 519: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 503: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Worker 4: TIMEOUT после 5.00s
+[15:48:22][WARN] Worker 4: медленное соединение 5.00s
+[15:48:22][WARN] Burst Worker 4: 3 ошибки подряд (тип: slow_connection)
+[15:48:22][WARN] Burst Worker 759: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 455: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 1054: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 1147: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 1108: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 1037: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 814: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 899: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 934: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:22][WARN] Burst Worker 1733: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 1773: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 1709: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 1747: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 784: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 1034: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 597: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 223: 3 ошибки подряд (тип: timeout)
+[15:48:22][DEBUG] Worker 1: соединение заняло 1.19s
+[15:48:22][WARN] Burst Worker 823: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 604: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 184: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 55: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 841: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 14: 3 ошибки подряд (тип: slow_connection)
+[15:48:22][WARN] Burst Worker 1868: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 1094: 3 ошибки подряд (тип: slow_connection)
+[15:48:22][WARN] Burst Worker 1849: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:22][DEBUG] ⚡ За секунду: 62.27 MB/s, 88 req, avg 724.61 KB/req
+[15:48:22][WARN] Burst Worker 88: 3 ошибки подряд (тип: timeout)
+[15:48:22][WARN] Burst Worker 6: 3 ошибки подряд (тип: slow_connection)
+[15:48:23][WARN] Burst Worker 256: 3 ошибки подряд (тип: slow_connection)
+[15:48:23][WARN] Burst Worker 199: 3 ошибки подряд (тип: slow_connection)
+[15:48:23][WARN] Burst Worker 91: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] Burst Worker 257: 3 ошибки подряд (тип: slow_connection)
+[15:48:23][WARN] Burst Worker 299: 3 ошибки подряд (тип: slow_connection)
+[15:48:23][WARN] Burst Worker 1853: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] Burst Worker 346: 3 ошибки подряд (тип: slow_connection)
+[15:48:23][WARN] Burst Worker 805: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] Burst Worker 25: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] Burst Worker 105: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] Burst Worker 473: 3 ошибки подряд (тип: slow_connection)
+[15:48:23][WARN] Burst Worker 1748: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:23][WARN] Worker 3: ошибка чтения после 95.75 KB
+[15:48:23][WARN] Burst Worker 419: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] Burst Worker 94: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] Burst Worker 157: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] Burst Worker 40: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] Burst Worker 1040: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] Burst Worker 1834: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] Burst Worker 903: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] Burst Worker 1080: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] Burst Worker 917: 3 ошибки подряд (тип: slow_connection)
+[15:48:23][WARN] Burst Worker 563: 3 ошибки подряд (тип: slow_connection)
+[15:48:23][WARN] Burst Worker 889: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] Burst Worker 1049: 3 ошибки подряд (тип: slow_connection)
+[15:48:23][WARN] Burst Worker 951: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] Burst Worker 956: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] Burst Worker 785: 3 ошибки подряд (тип: slow_connection)
+[15:48:23][WARN] Burst Worker 538: 3 ошибки подряд (тип: slow_connection)
+[15:48:23][WARN] Burst Worker 1783: 3 ошибки подряд (тип: slow_connection)
+[15:48:23][WARN] Burst Worker 283: 3 ошибки подряд (тип: slow_connection)
+[15:48:23][WARN] Burst Worker 1089: 3 ошибки подряд (тип: slow_connection)
+[15:48:23][WARN] Burst Worker 839: 3 ошибки подряд (тип: slow_connection)
+[15:48:23][WARN] Burst Worker 1026: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] Burst Worker 526: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] Burst Worker 763: 3 ошибки подряд (тип: slow_connection)
+[15:48:23][WARN] Burst Worker 1174: 3 ошибки подряд (тип: slow_connection)
+[15:48:23][WARN] Burst Worker 924: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] Burst Worker 374: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:23][DEBUG] ⚡ За секунду: 49.88 MB/s, 60 req, avg 851.32 KB/req
+[15:48:23][WARN] Burst Worker 37: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] Burst Worker 98: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] Burst Worker 1706: 3 ошибки подряд (тип: timeout)
+[15:48:23][WARN] Burst Worker 1083: 3 ошибки подряд (тип: slow_connection)
+[15:48:23][WARN] Burst Worker 1197: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 1793: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 535: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 1756: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 196: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 217: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 296: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 297: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 263: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 327: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 308: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 347: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 338: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 366: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 358: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 406: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 407: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 445: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 586: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 496: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 1011: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 388: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 1154: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 533: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 1136: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 539: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 761: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 577: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 629: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 638: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 617: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 1170: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 679: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 1065: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 707: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 813: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 675: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 84: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 1724: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 595: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 988: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 888: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 847: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 1038: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 963: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 754: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 849: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 1119: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 879: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 674: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 515: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 227: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 397: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 1787: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 909: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 714: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 634: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 343: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:24][WARN] Burst Worker 1857: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 1877: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 1736: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 1743: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 1817: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 64: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 974: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 77: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 544: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 574: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 304: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 983: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 437: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 706: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 809: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 1064: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 516: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 1196: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 546: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 454: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 606: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 244: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 778: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] Burst Worker 275: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 1068: 3 ошибки подряд (тип: slow_connection)
+[15:48:24][WARN] Burst Worker 1106: 3 ошибки подряд (тип: timeout)
+[15:48:24][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:24][INFO] 📊 ДЕТАЛЬНАЯ СТАТИСТИКА:
+[15:48:24][INFO]    Запросов за 5с: 995 (успешно: 783, ошибки: 1499)
+[15:48:24][DEBUG] ⚡ За секунду: 70.40 MB/s, 37 req, avg 1.90 MB/req
+[15:48:24][WARN] Burst Worker 1121: 3 ошибки подряд (тип: timeout)
+[15:48:24][INFO]    Всего: Total=17374 Success=15399 (88.6%) Failed=2957
+[15:48:24][INFO]    Ошибки: Timeout=2921 ConnError=2090 ReadError=6953
+[15:48:24][INFO]    🔥 РЕАЛЬНЫЕ Worker'ы: Burst=1380 Stream=920 ВСЕГО=2300
+[15:48:24][INFO]    Соединения: Active=1058 Waiting=1242 FailedConn=2965
+[15:48:24][WARN] ⚠️ МНОГО ПОТОКОВ ЖДУТ СОЕДИНЕНИЯ: 1247 (это 54%)
+[15:48:24][WARN] 💡 РЕШЕНИЕ: Увеличить MaxConnsPerHost или добавить URL
+[15:48:25][WARN] Burst Worker 109: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 915: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Worker 2: ошибка чтения после 108.64 KB
+[15:48:25][WARN] Burst Worker 73: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 825: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 286: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 164: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 113: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 193: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 49: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 1855: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 13: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 614: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 584: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 287: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 676: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 998: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 58: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 733: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 197: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 274: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 498: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 115: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 156: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 914: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 339: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 668: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 1744: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 723: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 567: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 59: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 86: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:25][WARN] Burst Worker 54: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 188: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 1008: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 798: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 986: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 479: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 453: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 463: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 459: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 923: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 607: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 314: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 794: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 1843: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 1717: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 1873: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 1758: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 996: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 916: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 1086: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 1029: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 1033: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 116: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 709: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 747: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 737: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 264: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 1186: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 756: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 758: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 787: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 393: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 673: 3 ошибки подряд (тип: slow_connection)
+[15:48:25][WARN] Burst Worker 1876: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 1157: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:25][DEBUG] ⚡ За секунду: 58.88 MB/s, 156 req, avg 386.51 KB/req
+[15:48:25][WARN] Burst Worker 22: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 42: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 26: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 405: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 1179: 3 ошибки подряд (тип: timeout)
+[15:48:25][WARN] Burst Worker 149: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 152: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 238: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 1746: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 1854: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 273: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 253: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 252: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 1149: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 1705: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 713: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 603: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 755: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 462: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 1024: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 44: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 632: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 1836: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 652: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 693: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 246: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 783: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 902: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 53: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 833: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 337: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 239: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 1786: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 946: 3 ошибки подряд (тип: timeout)
+[15:48:26][DEBUG] Worker 2: соединение заняло 1.28s
+[15:48:26][WARN] Burst Worker 281: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 295: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 1818: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 204: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 1039: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 1162: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 1166: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 1172: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 691: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 1048: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 1176: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 521: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 1056: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 1018: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 1183: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 558: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 363: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 1173: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 744: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 485: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 233: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 819: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 904: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 255: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 529: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 717: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 438: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 803: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 439: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 493: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Worker 1: ошибка чтения после 163.79 KB
+[15:48:26][WARN] Burst Worker 1764: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 853: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 927: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:26][WARN] Burst Worker 543: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 547: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 214: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 1806: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 1807: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 1085: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 764: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 416: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 186: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 456: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 254: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 248: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 189: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 45: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 578: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 1114: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 1163: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 16: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 359: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 664: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 474: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 209: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 124: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 1704: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 663: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 386: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 1824: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:26][DEBUG] ⚡ За секунду: 64.99 MB/s, 62 req, avg 1.05 MB/req
+[15:48:26][WARN] Burst Worker 855: 3 ошибки подряд (тип: slow_connection)
+[15:48:26][WARN] Burst Worker 38: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 650: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 530: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 117: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 78: 3 ошибки подряд (тип: timeout)
+[15:48:26][WARN] Burst Worker 993: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 153: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 123: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 247: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 536: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 288: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 333: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 70: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 349: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 636: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 594: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 428: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 447: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 336: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 527: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 518: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 557: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 389: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 1879: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Worker 4: TIMEOUT после 5.00s
+[15:48:27][WARN] Worker 4: медленное соединение 5.00s
+[15:48:27][WARN] Burst Worker 319: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][DEBUG] Stream Worker 1380: загружено 575.75 KB
+[15:48:27][WARN] Burst Worker 753: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 345: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 793: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 818: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 19: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 906: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 444: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 1716: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 995: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 997: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 1189: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 1159: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 1143: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 1016: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 644: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 1794: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:27][WARN] Burst Worker 1729: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 829: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][DEBUG] Worker 1: соединение заняло 1.09s
+[15:48:27][WARN] Burst Worker 524: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 659: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 1105: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 936: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 1188: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 1184: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 666: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 1799: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 583: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 692: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 786: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 1805: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 802: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 165: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 588: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 919: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] Burst Worker 215: 3 ошибки подряд (тип: slow_connection)
+[15:48:27][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:27][DEBUG] ⚡ За секунду: 63.43 MB/s, 106 req, avg 612.74 KB/req
+[15:48:27][WARN] Burst Worker 491: 3 ошибки подряд (тип: timeout)
+[15:48:27][WARN] Burst Worker 93: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 43: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 179: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 216: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 167: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 119: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 213: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 129: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 293: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 648: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 767: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 356: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 324: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 328: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 443: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 418: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 1131: 3 ошибки подряд (тип: timeout)
+[15:48:28][WARN] Burst Worker 56: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 688: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 168: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 266: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 219: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 449: 3 ошибки подряд (тип: timeout)
+[15:48:28][WARN] Burst Worker 556: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 685: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 245: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 749: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 727: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:28][WARN] Burst Worker 137: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Worker 3: TIMEOUT после 5.00s
+[15:48:28][WARN] Worker 3: медленное соединение 5.00s
+[15:48:28][WARN] Burst Worker 159: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 467: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 724: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 894: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 525: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 589: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 959: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 928: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 478: 3 ошибки подряд (тип: timeout)
+[15:48:28][WARN] Burst Worker 896: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 1768: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 458: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 334: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 373: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 938: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 1148: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 1004: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 1765: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 74: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 893: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 194: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 307: 3 ошибки подряд (тип: timeout)
+[15:48:28][WARN] Burst Worker 684: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 364: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 1703: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 683: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 1745: 3 ошибки подряд (тип: timeout)
+[15:48:28][WARN] Burst Worker 769: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 1839: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 766: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 883: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 1833: 3 ошибки подряд (тип: slow_connection)
+[15:48:28][WARN] Burst Worker 306: 3 ошибки подряд (тип: timeout)
+[15:48:28][DEBUG] ⚡ За секунду: 39.84 MB/s, 67 req, avg 608.91 KB/req
+[15:48:28][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:28][WARN] Burst Worker 148: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 198: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 46: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 1826: 3 ошибки подряд (тип: timeout)
+[15:48:29][WARN] Burst Worker 925: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 1809: 3 ошибки подряд (тип: timeout)
+[15:48:29][WARN] Burst Worker 303: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 1798: 3 ошибки подряд (тип: timeout)
+[15:48:29][WARN] Burst Worker 457: 3 ошибки подряд (тип: timeout)
+[15:48:29][WARN] Burst Worker 635: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 427: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 9: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 628: 3 ошибки подряд (тип: timeout)
+[15:48:29][WARN] Burst Worker 1767: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 17: 3 ошибки подряд (тип: timeout)
+[15:48:29][WARN] Burst Worker 698: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 206: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 208: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 1757: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 549: 3 ошибки подряд (тип: timeout)
+[15:48:29][WARN] Burst Worker 48: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 817: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 913: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 348: 3 ошибки подряд (тип: timeout)
+[15:48:29][WARN] Burst Worker 79: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 87: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 898: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 368: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 1058: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 75: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 378: 3 ошибки подряд (тип: timeout)
+[15:48:29][WARN] Burst Worker 907: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 1128: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 1113: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 185: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 968: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 848: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 1127: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 476: 3 ошибки подряд (тип: timeout)
+[15:48:29][WARN] Burst Worker 876: 3 ошибки подряд (тип: timeout)
+[15:48:29][WARN] Burst Worker 135: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 1074: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 696: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 585: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 565: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 569: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:29][WARN] Burst Worker 979: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 1718: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 1753: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 834: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 24: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 513: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 128: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 828: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 63: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 234: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 1098: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 218: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 83: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][INFO] 📊 ДЕТАЛЬНАЯ СТАТИСТИКА:
+[15:48:29][INFO]    Запросов за 5с: 606 (успешно: 515, ошибки: 1149)
+[15:48:29][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:29][DEBUG] ⚡ За секунду: 61.07 MB/s, 118 req, avg 529.92 KB/req
+[15:48:29][WARN] Burst Worker 27: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][INFO]    Всего: Total=17980 Success=15914 (88.5%) Failed=4106
+[15:48:29][INFO]    Ошибки: Timeout=4070 ConnError=2724 ReadError=7429
+[15:48:29][WARN] Burst Worker 29: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][WARN] Burst Worker 47: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][INFO]    🔥 РЕАЛЬНЫЕ Worker'ы: Burst=1380 Stream=920 ВСЕГО=2300
+[15:48:29][WARN] Burst Worker 69: 3 ошибки подряд (тип: slow_connection)
+[15:48:29][INFO]    Соединения: Active=1150 Waiting=1149 FailedConn=4114
+[15:48:29][WARN] ⚠️ МНОГО ПОТОКОВ ЖДУТ СОЕДИНЕНИЯ: 1151 (это 50%)
+[15:48:29][WARN] 💡 РЕШЕНИЕ: Увеличить MaxConnsPerHost или добавить URL
+[15:48:29][WARN] Burst Worker 126: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 146: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 229: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Worker 2: ошибка чтения после 135.51 KB
+[15:48:30][WARN] Burst Worker 267: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 845: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 33: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 228: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 399: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 8: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 489: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 506: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 276: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 559: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 625: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 616: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 667: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 678: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 697: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 686: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 738: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 779: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 379: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 796: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 768: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 136: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 429: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 207: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 205: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 939: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 435: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 1134: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 318: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 1059: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 1133: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 978: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 566: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 376: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 1045: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 739: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 598: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 608: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 639: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:30][WARN] Burst Worker 1707: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 1813: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 484: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 163: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 118: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 953: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 1144: 3 ошибки подряд (тип: timeout)
+[15:48:30][WARN] Burst Worker 408: 3 ошибки подряд (тип: timeout)
+[15:48:30][WARN] Burst Worker 134: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 776: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 316: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 1727: 3 ошибки подряд (тип: timeout)
+[15:48:30][WARN] Burst Worker 85: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 1138: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 1816: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 1738: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 1118: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 1869: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 1754: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 1785: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 265: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 65: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 835: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 15: 3 ошибки подряд (тип: timeout)
+[15:48:30][WARN] Burst Worker 1198: 3 ошибки подряд (тип: timeout)
+[15:48:30][WARN] Burst Worker 237: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Worker 4: TIMEOUT после 2.00s
+[15:48:30][WARN] Burst Worker 1009: 3 ошибки подряд (тип: timeout)
+[15:48:30][WARN] Burst Worker 1728: 3 ошибки подряд (тип: timeout)
+[15:48:30][WARN] Burst Worker 1735: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 555: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:30][DEBUG] ⚡ За секунду: 64.03 MB/s, 191 req, avg 343.27 KB/req
+[15:48:30][WARN] Burst Worker 396: 3 ошибки подряд (тип: slow_connection)
+[15:48:30][WARN] Burst Worker 122: 3 ошибки подряд (тип: timeout)
+[15:48:30][WARN] Burst Worker 1878: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 155: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 325: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 1726: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 1827: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 1796: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 1789: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 1837: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 1725: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 929: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 490: 3 ошибки подряд (тип: timeout)
+[15:48:31][WARN] Burst Worker 1776: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 654: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 1035: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 268: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 387: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 313: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 656: 3 ошибки подряд (тип: timeout)
+[15:48:31][WARN] Burst Worker 504: 3 ошибки подряд (тип: timeout)
+[15:48:31][WARN] Burst Worker 465: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 816: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 1815: 3 ошибки подряд (тип: timeout)
+[15:48:31][WARN] Burst Worker 827: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 1750: 3 ошибки подряд (тип: timeout)
+[15:48:31][WARN] Burst Worker 846: 3 ошибки подряд (тип: timeout)
+[15:48:31][WARN] Burst Worker 1027: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 505: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Worker 1: ошибка чтения после 88.85 KB
+[15:48:31][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:31][WARN] Burst Worker 745: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 486: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 384: 3 ошибки подряд (тип: timeout)
+[15:48:31][WARN] Burst Worker 689: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 844: 3 ошибки подряд (тип: timeout)
+[15:48:31][WARN] Burst Worker 1846: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 1015: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 369: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Stream Worker 1900: медленное соединение 14.57s
+[15:48:31][WARN] Burst Worker 587: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 885: 3 ошибки подряд (тип: timeout)
+[15:48:31][WARN] Burst Worker 235: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] ⚠️ Уменьшение потоков не реализовано (нужно: -300)
+[15:48:31][DEBUG] ⚡ За секунду: 71.74 MB/s, 151 req, avg 486.49 KB/req
+[15:48:31][WARN] Burst Worker 18: 3 ошибки подряд (тип: timeout)
+[15:48:31][WARN] Burst Worker 107: 3 ошибки подряд (тип: slow_connection)
+[15:48:31][WARN] Burst Worker 966: 3 ошибки подряд (тип: slow_connection)
+[15:48:32][WARN] Burst Worker 289: 3 ошибки подряд (тип: slow_connection)
+[15:48:32][WARN] Burst Worker 984: 3 ошибки подряд (тип: slow_connection)
+[15:48:32][WARN] Burst Worker 1073: 3 ошибки подряд (тип: slow_connection)
+[15:48:32][WARN] Burst Worker 878: 3 ошибки подряд (тип: slow_connection)
+[15:48:32][WARN] Burst Worker 508: 3 ошибки подряд (тип: timeout)
+[15:48:32][WARN] Burst Worker 537: 3 ошибки подряд (тип: slow_connection)
+[15:48:32][WARN] Burst Worker 593: 3 ошибки подряд (тип: timeout)
+[15:48:32][WARN] Burst Worker 573: 3 ошибки подряд (тип: timeout)
+[15:48:32][WARN] Burst Worker 553: 3 ошибки подряд (тип: slow_connection)
+[15:48:32][WARN] Burst Worker 948: 3 ошибки подряд (тип: timeout)
